@@ -102,7 +102,7 @@ window.SITE_I18N = {
 
     "install.eyebrow": "Sur le matériel",
     "install.title": "Flasher<br><span class=\"grad\">la FM-1.</span>",
-    "install.lead": "Un fichier .fwsc, un câble USB, et la FM-1 devient autre chose. Les deux firmwares s’installent de la même façon.",
+    "install.lead": "Un fichier .fwsc, un câble USB, et la machine devient autre chose. Les deux firmwares s’installent de la même façon.",
     "install.s1.title": "Téléchargez le .fwsc",
     "install.s1.text": "Choisissez Sillage ou Redoutable. Les paquets de cette page sont les builds actuels ; les releases GitHub restent la référence pour l’historique.",
     "install.s2.title": "Mettez la FM-1 en mode mise à jour",
@@ -235,7 +235,7 @@ window.SITE_I18N = {
 
     "install.eyebrow": "On hardware",
     "install.title": "Flash<br><span class=\"grad\">the FM-1.</span>",
-    "install.lead": "One .fwsc file, one USB cable, and the FM-1 becomes something else. Both firmwares install the same way.",
+    "install.lead": "One .fwsc file, one USB cable, and the machine becomes something else. Both firmwares install the same way.",
     "install.s1.title": "Download the .fwsc",
     "install.s1.text": "Choose Sillage or Redoutable. The packages on this page are the current builds; GitHub releases remain the reference for history.",
     "install.s2.title": "Put the FM-1 in update mode",
