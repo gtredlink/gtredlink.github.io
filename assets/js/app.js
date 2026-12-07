@@ -18,7 +18,7 @@
     if (el && value) el.setAttribute("content", value);
   }
 
-  function applyLang(lang) {
+  function applyLang(lang, persist) {
     if (lang !== "en") lang = "fr";
     root.dataset.lang = lang;
     root.lang = lang;
@@ -46,13 +46,15 @@
       langBtn.setAttribute("title", lang === "fr" ? "Switch to English" : "Passer en français");
     }
 
-    try { localStorage.setItem("gtredlink.lang", lang); } catch (e) { /* private mode */ }
+    if (persist) {
+      try { localStorage.setItem("gtredlink.lang", lang); } catch (e) { /* private mode */ }
+    }
   }
 
-  applyLang(root.dataset.lang === "en" ? "en" : "fr");
+  applyLang(root.dataset.lang === "fr" ? "fr" : "en");
   if (langBtn) {
     langBtn.addEventListener("click", function () {
-      applyLang(root.dataset.lang === "fr" ? "en" : "fr");
+      applyLang(root.dataset.lang === "fr" ? "en" : "fr", true);
     });
   }
 

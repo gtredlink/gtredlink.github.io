@@ -46,7 +46,7 @@ in `index.html` assume the user site. Update those if you use another URL.
 
 ```
 .
-├── index.html                 # landing page (French, with an EN toggle)
+├── index.html                 # landing page (English by default, FR auto-detect + toggle)
 ├── assets/
 │   ├── css/style.css
 │   ├── js/i18n.js             # FR/EN copy
@@ -93,13 +93,15 @@ and the `.fwsc` packages.
 
 ## Editing the copy
 
-All visible text is in French in `index.html` and is swapped by
-`assets/js/i18n.js`. Elements carry `data-i18n="key"` (text) or
-`data-i18n-html="key"` (small HTML snippets). Add a key to both the `fr` and
-`en` tables to keep the two languages in sync.
+The static HTML is in English. `assets/js/i18n.js` holds the French and
+English copy; elements carry `data-i18n="key"` (text) or `data-i18n-html="key"`
+(small HTML snippets). Add a key to both the `fr` and `en` tables to keep the
+two languages in sync.
 
-The language choice is stored in `localStorage` under `gtredlink.lang`; the
-page defaults to French.
+On a first visit the page looks at the browser's primary language
+(`navigator.languages[0]`): French if it starts with `fr`, English otherwise.
+A manual toggle overrides that and is stored in `localStorage` under
+`gtredlink.lang`. Clear that key to return to automatic detection.
 
 ## Credits and licences
 

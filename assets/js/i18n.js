@@ -1,5 +1,6 @@
 /* gtredlink · FM-1 Lab — French / English copy.
-   The page is written in French in index.html; this file swaps the text.
+   The static page is in English; this file holds both languages. French is
+   selected automatically when the browser's primary language is French.
    Missing English keys fall back to French. */
 
 window.SITE_I18N = {
@@ -99,6 +100,7 @@ window.SITE_I18N = {
     "gallery.eyebrow": "En images",
     "gallery.title": "240×240,<br><span class=\"grad\">deux esthétiques.</span>",
     "gallery.lead": "Captures réelles de l’émulateur, sans retouche. Cliquez sur un écran pour l’agrandir.",
+    "gallery.sim": "Simulateur",
 
     "install.eyebrow": "Sur le matériel",
     "install.title": "Flasher<br><span class=\"grad\">la FM-1.</span>",
@@ -232,6 +234,7 @@ window.SITE_I18N = {
     "gallery.eyebrow": "In pictures",
     "gallery.title": "240×240,<br><span class=\"grad\">two aesthetics.</span>",
     "gallery.lead": "Real captures from the emulator, unretouched. Click a screen to enlarge it.",
+    "gallery.sim": "Simulator",
 
     "install.eyebrow": "On hardware",
     "install.title": "Flash<br><span class=\"grad\">the FM-1.</span>",
