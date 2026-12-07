@@ -1,8 +1,8 @@
 # gtredlink.github.io
 
 Landing page for **Sillage** and **Redoutable**, two custom firmwares for the
-**M-VAVE FM-1**, with the [fm1-emu](https://github.com/joakimeriksson/fm1-emu)
-WebAssembly simulator embedded so visitors can try both without hardware.
+**M-VAVE FM-1**, with native WebAssembly demos so visitors can try both without
+hardware.
 
 - **Sillage**: generative ambient / lo-fi / cinematic firmware.  
   <https://github.com/gtredlink/sillage>
@@ -10,22 +10,19 @@ WebAssembly simulator embedded so visitors can try both without hardware.
   Work in progress, inspired by Strudel, Sonic Pi, Loopmaster and FoxDot.  
   <https://github.com/gtredlink/redoutable>
 
-The page also has native-simulator instructions for Windows, Linux and Apple
-Silicon macOS, for machines where the browser cannot keep up with the emulator.
+The page also has desktop-player instructions for Windows, Linux and Apple
+Silicon macOS, for playing the real `.fwsc` on a computer.
 
 The page is plain HTML, CSS and JavaScript. No build step, no dependencies, no
 tracking.
 
 The landing page's simulator card opens the full-screen player in a new tab.
-**Sillage** runs from a native WebAssembly host build (`sillage-demo/`, built
-from Sillage's `web/emu`), much lighter than CPU emulation; it also has a
-phone-sized touch surface and a complete how-to-play section below the
-controls. **Redoutable** runs the real `.fwsc` in fm1-emu. The `.fwsc`
-downloads stay available on both firmware cards.
-
-The simulator catalog uses versioned ids (`sillage-2.0.0`,
-`redoutable-0.2.0`) so a package saved in a visitor's browser for an older
-version is not silently reused.
+Both firmwares run from a native WebAssembly host build, with no CPU
+emulation: **Sillage** in `sillage-demo/`, built from Sillage's `web/emu`, and
+**Redoutable** in `redoutable-demo/`, built from Redoutable's `host/` and
+`web/emu`. Each demo has a phone-sized touch surface and a how-to-play section
+below the controls. The `.fwsc` downloads stay available on both firmware
+cards.
 
 ## Preview locally
 
@@ -70,11 +67,7 @@ in `index.html` assume the user site. Update those if you use another URL.
 │   └── img/{sillage,redoutable}/
 ├── downloads/                 # .fwsc builds + SHA256SUMS
 ├── sillage-demo/              # native Sillage 2.0.0 host build (GPL-3.0)
-├── sim/                       # fm1-emu web simulator (MIT) + both packages
-│   ├── index.html             # lightly rebranded, otherwise upstream
-│   ├── custom.css             # embed framing
-│   ├── firmwares.json         # the two catalog entries
-│   └── *.wasm, *.js, ...
+├── redoutable-demo/           # native Redoutable 0.2.0 host build (GPL-3.0)
 ├── og.png                     # social preview (1200×630)
 ├── favicon.svg
 ├── .nojekyll                  # serve files as-is
@@ -85,14 +78,13 @@ in `index.html` assume the user site. Update those if you use another URL.
 
 When a new build is ready:
 
-1. Copy the new `.fwsc` to `downloads/` **and** to `sim/`, keeping a versioned
-   filename, for example:
+1. Copy the new `.fwsc` to `downloads/`, keeping a versioned filename, for
+   example:
    ```sh
    cp ~/Documents/sillage/build/sillage-2.1.0.fwsc downloads/
-   cp ~/Documents/sillage/build/sillage-2.1.0.fwsc sim/
    ```
-2. Update the matching entry in `sim/firmwares.json` (`version`, `about`,
-   `package`) and the version badges/links in `index.html`.
+2. Update the version badges/links in `index.html`, and rebuild the matching
+   native demo (below).
 3. Regenerate the checksums:
    ```sh
    cd downloads && sha256sum *.fwsc > SHA256SUMS
@@ -100,12 +92,6 @@ When a new build is ready:
 4. Refresh the screenshots from each repo's `docs/screens/` into
    `assets/img/<firmware>/`, and the social image if the branding changed.
 5. Commit and push.
-
-The simulator code itself lives upstream at
-[joakimeriksson/fm1-emu](https://github.com/joakimeriksson/fm1-emu) (MIT). To
-refresh it, copy the upstream `web-sim/` files into `sim/`, then re-apply the
-rebranding in `sim/index.html` and keep `sim/custom.css`, `sim/firmwares.json`
-and the `.fwsc` packages.
 
 ## Rebuilding the Sillage native demo
 
@@ -121,8 +107,23 @@ Copy `build/emu/omni.wasm` and `build/emu/worklet.js` into `sillage-demo/` under
 versioned names (`omni-2.0.0.wasm`, `worklet-2.0.0.js`, referenced by the page). When refreshing `sillage-demo/index.html`, keep the compact
 gtredlink wrapper (the extra `<style>`, the native header and the removed
 marketing guide/footer). Copying the raw page would bring back the Niagara
-Drift landing page. The page is GPL-3.0 (Sillage and Niagara Drift); the
-fm1-emu simulator used for Redoutable is MIT.
+Drift landing page. The page is GPL-3.0 (Sillage and Niagara Drift).
+
+## Rebuilding the Redoutable native demo
+
+Redoutable has its own host build in `~/Documents/redoutable/host` and a web
+wrapper in `~/Documents/redoutable/web/emu`:
+
+```sh
+source ~/emsdk/emsdk_env.sh
+cd ~/Documents/redoutable
+./host/build_host.sh          # native smoke test: build/host/red_host
+./web/emu/build.sh            # WebAssembly: build/emu/red.wasm
+```
+
+Copy `build/emu/red.wasm` and `build/emu/worklet.js` into `redoutable-demo/`
+under versioned names (`red-0.2.0.wasm`, `worklet-0.2.0.js`, referenced by the
+page), and copy `web/emu/index.html` to `redoutable-demo/index.html`.
 
 ## Editing the copy
 
@@ -140,12 +141,14 @@ A manual toggle overrides that and is stored in `localStorage` under
 
 - **Sillage** and **Redoutable**: © 2026 gtredlink, **GPL-3.0-only**.
   Source and licensing notes are in each repository.
-- **fm1-emu**: © 2026 Joakim Eriksson, **MIT**. The simulator files in `sim/`
-  are reused unchanged except for the page header/footer and the catalog.
+- **fm1-emu**: © 2026 Joakim Eriksson, **MIT**. Used only for the optional
+  desktop player linked from the page, not for the browser demos.
 - **Sillage native demo**: Sillage © 2026 gtredlink, **GPL-3.0-only**; its
   host panel and simulator are from **Niagara Drift** by Evan Yerburgh,
   **GPL-3.0-only**, built with **Emscripten**. The `sillage-demo/` page is a
   compact wrapper around that build.
+- **Redoutable native demo**: Redoutable © 2026 gtredlink, **GPL-3.0-only**,
+  built with **Emscripten**.
 - **Barlow Semi Condensed**: SIL Open Font License 1.1, see
   `assets/fonts/Barlow-OFL.txt`.
 - **M-VAVE** and **FM-1** are trademarks of their respective owners. This is

@@ -200,7 +200,7 @@
             <button class="shot" type="button" data-full="assets/img/redoutable/seq-song.png" data-caption="Redoutable · SEQ · Scenes &amp; Song"><img src="assets/img/redoutable/seq-song.png" width="240" height="240" alt="Redoutable, Song screen"></button>
           </div>
           <div class="fw-actions">
-            <a class="btn btn-primary btn-sm" href="sim/?fw=redoutable-0.2.0&latency=playback&v=3">
+            <a class="btn btn-primary btn-sm" href="redoutable-demo/">
               <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5L5 3.5Z"/></svg>
               <span data-i18n="fw.try">Try it</span>
             </a>
@@ -227,7 +227,7 @@
       <div class="section-head reveal">
         <p class="eyebrow" data-i18n="sim.eyebrow">Try without hardware</p>
         <h2 data-i18n-html="sim.title">The FM-1 in<br><span class="grad">your browser.</span></h2>
-        <p class="lead" data-i18n="sim.lead">The simulator loads the firmware in your browser. Sillage runs from its native WebAssembly build, much lighter than CPU emulation; Redoutable runs in fm1-emu, which executes the real .fwsc ROM. Press Start: sound begins after an interaction.</p>
+        <p class="lead" data-i18n="sim.lead">The simulator loads the firmware in your browser. Both firmwares run from their native WebAssembly build, with no CPU emulation. Press Switch on: sound begins after an interaction.</p>
       </div>
 
       <div class="sim-panel reveal">
@@ -256,8 +256,7 @@
         </div>
 
         <div class="sim-foot">
-          <p class="sim-mode" data-i18n-html="sim.mode"><b>Sillage</b> runs from its native WebAssembly build · <b>Redoutable</b> runs the real .fwsc in fm1-emu.</p>
-          <p class="sim-real"><a href="sim/?fw=sillage-2.0.0&latency=playback&v=3" data-i18n="sim.real">Test the real Sillage .fwsc in fm1-emu →</a></p>
+          <p class="sim-mode" data-i18n-html="sim.mode"><b>Sillage</b> and <b>Redoutable</b> both run from their native WebAssembly build.</p>
           <p class="sim-native"><a href="#natif" data-i18n="sim.nativeLink">Audio dropping out? Try the native version (Windows / Linux / macOS) ↓</a></p>
         </div>
       </div>
@@ -286,19 +285,19 @@
           </article>
 
           <article class="sim-guide-card">
-            <h4><span class="th-dot dot-cyan"></span>Redoutable <span class="sim-guide-tag" data-i18n="sim.romTag">real .fwsc</span></h4>
-            <p class="sim-guide-mode" data-i18n="sim.redoutableMode">fm1-emu. Press Start, then use the panel.</p>
+            <h4><span class="th-dot dot-cyan"></span>Redoutable <span class="sim-guide-tag" data-i18n="sim.nativeTag">native</span></h4>
+            <p class="sim-guide-mode" data-i18n="sim.redoutableMode">Switch on. The demo starts on the CYBER pack.</p>
             <dl class="sim-keys">
-              <div><dt data-i18n="sim.redoutableNotes">A S D F G H J K L ; '</dt><dd data-i18n="sim.notes">notes C4–F5</dd></div>
-              <div><dt data-i18n="sim.redoutableOct">Z / X</dt><dd>OCT− / OCT+</dd></div>
+              <div><dt data-i18n-html="sim.sillageWhite">Q W E R T Y U I<br>A S D F G H J K</dt><dd data-i18n="sim.whiteKeys">white keys</dd></div>
+              <div><dt>1 2 3 4 5 6 7 8 9 0 -</dt><dd data-i18n="sim.blackKeys">black keys</dd></div>
+              <div><dt data-i18n="sim.sillageOct">Z / X</dt><dd>OCT− / OCT+</dd></div>
               <div><dt>Space</dt><dd>PLAY</dd></div>
-              <div><dt>R</dt><dd>REC</dd></div>
-              <div><dt data-i18n="sim.redoutableDigits">1 … 0</dt><dd data-i18n="sim.buttons">buttons</dd></div>
-              <div><dt data-i18n="sim.redoutableEnc">← → , .</dt><dd data-i18n="sim.encoders">encoders</dd></div>
+              <div><dt>C / V / Enter / Esc</dt><dd>SEL / EDIT / SAVE / HOME</dd></div>
+              <div><dt>← → ↑ ↓</dt><dd>SELECT / ALGORITHM</dd></div>
             </dl>
-            <p class="sim-guide-note" data-i18n="sim.redoutableHelp">Click or touch any key, button or knob. For SEL plus another control, hold SEL with the mouse and play the second control on the keyboard, or use two fingers on a touch screen.</p>
-            <p class="sim-guide-note" data-i18n="sim.redoutableAzerty">The note keys are the characters shown; on a non-QWERTY keyboard, use the keys that produce them.</p>
-            <p class="sim-guide-note"><a href="sim/#playing" target="_blank" rel="noopener" data-i18n="sim.emulatorGuide">The emulator guide: playing, MIDI, limits.</a></p>
+            <p class="sim-guide-note" data-i18n="sim.redoutableHelp">Click or touch any key, button or knob. The demo boots on the CYBER pack and starts playing; the Pack menu under the panel loads the 24 genres. Shift-click or right-click a button to latch it, or tap SEL on a touch screen.</p>
+            <p class="sim-guide-note" data-i18n="sim.redoutableAzerty">On AZERTY, the labels in this guide switch to the keys printed on your keyboard; the page follows the physical key positions.</p>
+            <p class="sim-guide-note" data-i18n="sim.touchHelp">On a phone, a dedicated touch surface replaces the panel: large buttons, keys and knobs. Tap SEL to latch it, then another control.</p>
           </article>
         </div>
       </section>
@@ -424,7 +423,7 @@ cd fm1-emu-*-macos-arm64
       <div class="gallery-block reveal">
         <div class="gallery-head">
           <h3><span class="th-dot dot-cyan"></span>Redoutable</h3>
-          <a class="link-arrow" href="sim/?fw=redoutable-0.2.0&latency=playback&v=3"><span data-i18n="gallery.sim">Simulator</span> <span aria-hidden="true">↗</span></a>
+          <a class="link-arrow" href="redoutable-demo/"><span data-i18n="gallery.sim">Simulator</span> <span aria-hidden="true">↗</span></a>
         </div>
         <div class="gallery">
           <button class="shot" type="button" data-full="assets/img/redoutable/main.png" data-caption="Redoutable · HOME · Live Code"><img src="assets/img/redoutable/main.png" width="240" height="240" alt="Redoutable, live code"><span>Live Code</span></button>
@@ -510,14 +509,12 @@ cd fm1-emu-*-macos-arm64
       <h4 data-i18n="footer.res">Resources</h4>
       <a href="https://github.com/gtredlink/sillage/blob/develop/SILLAGE_MANUAL_EN.md" target="_blank" rel="noopener">Sillage manual <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/gtredlink/redoutable/blob/develop/REDOUTABLE_MANUAL_EN.md" target="_blank" rel="noopener">Redoutable manual <span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/joakimeriksson/fm1-emu" target="_blank" rel="noopener">fm1-emu <span aria-hidden="true">↗</span></a>
       <a href="https://thefirmwarehub.com/" target="_blank" rel="noopener">Firmware Hub <span aria-hidden="true">↗</span></a>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer.license">License</h4>
       <a href="https://github.com/gtredlink/sillage/blob/develop/LICENSE" target="_blank" rel="noopener">GPL-3.0-only <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/gtredlink/sillage/blob/develop/LICENSING.md" target="_blank" rel="noopener">Licensing <span aria-hidden="true">↗</span></a>
-      <a href="sim/LICENSE" target="_blank" rel="noopener">fm1-emu · MIT <span aria-hidden="true">↗</span></a>
     </div>
   </div>
   <div class="wrap footer-bottom">
