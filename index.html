@@ -155,7 +155,7 @@
             <button class="shot" type="button" data-full="assets/img/sillage/live_fx.png" data-caption="Sillage — Master Live FX"><img src="assets/img/sillage/live_fx.png" width="240" height="240" alt="Sillage, Live FX screen"></button>
           </div>
           <div class="fw-actions">
-            <a class="btn btn-primary btn-sm" href="sim/?fw=sillage">
+            <a class="btn btn-primary btn-sm" href="sillage-demo/">
               <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5L5 3.5Z"/></svg>
               <span data-i18n="fw.try">Try it</span>
             </a>
@@ -227,20 +227,20 @@
       <div class="section-head reveal">
         <p class="eyebrow" data-i18n="sim.eyebrow">Try without hardware</p>
         <h2 data-i18n-html="sim.title">The FM-1 in<br><span class="grad">your browser.</span></h2>
-        <p class="lead" data-i18n="sim.lead">The simulator emulates the pi32v2 CPU, the 240×240 screen, the buttons, the encoders and the audio output. It loads the real firmware (.fwsc) into WebAssembly. Press Start: sound begins after an interaction, as always in a browser.</p>
+        <p class="lead" data-i18n="sim.lead">The simulator loads the firmware in your browser. Sillage runs from its native WebAssembly build, much lighter than CPU emulation; Redoutable runs in fm1-emu, which executes the real .fwsc ROM. Press Start: sound begins after an interaction.</p>
       </div>
 
       <div class="sim-panel reveal">
         <div class="sim-toolbar">
           <div class="sim-tabs" role="tablist" aria-label="Firmware">
-            <button class="sim-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="simStage" data-fw="sillage" data-poster="assets/img/sillage/home.png">Sillage <span>v2.0.0</span></button>
+            <button class="sim-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="simStage" data-fw="sillage" data-poster="assets/img/sillage/home.png">Sillage <span>native</span></button>
             <button class="sim-tab" type="button" role="tab" aria-selected="false" aria-controls="simStage" data-fw="redoutable" data-poster="assets/img/redoutable/main.png">Redoutable <span>v0.2.0</span></button>
           </div>
           <div class="sim-tools">
             <button class="tool-btn" id="simReload" type="button" title="Reload the simulator" aria-label="Reload the simulator">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5V6H9.5"/></svg>
             </button>
-            <a class="tool-btn tool-link" id="simFull" href="sim/?fw=sillage" target="_blank" rel="noopener">
+            <a class="tool-btn tool-link" id="simFull" href="sillage-demo/" target="_blank" rel="noopener">
               <span data-i18n="sim.full">Full screen</span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 10 10 6M6 3H3v3M10 13h3V10"/></svg>
             </a>
@@ -256,17 +256,19 @@
               <span data-i18n="sim.launch">Launch the simulator</span>
             </button>
             <p class="sim-poster-note" data-i18n="sim.loading">Loading the firmware in your browser…</p>
-            <noscript><p class="sim-noscript"><a href="sim/?fw=sillage">Open the FM-1 simulator</a></p></noscript>
+            <noscript><p class="sim-noscript"><a href="sillage-demo/">Open the Sillage native demo</a></p></noscript>
           </div>
-          <iframe id="simFrame" title="FM-1 Simulator — Sillage" allow="autoplay; midi" hidden></iframe>
+          <iframe id="simFrame" title="Sillage native demo" allow="autoplay; midi" hidden></iframe>
         </div>
 
         <div class="sim-foot">
+          <p class="sim-mode" data-i18n-html="sim.mode"><b>Sillage</b> runs from its native WebAssembly build · <b>Redoutable</b> runs the real .fwsc in fm1-emu.</p>
+          <p class="sim-real"><a href="sim/?fw=sillage" data-i18n="sim.real">Test the real Sillage .fwsc in fm1-emu →</a></p>
           <p class="sim-hint">
             <svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2"/><path d="M4 5h1M7 5h1M10 5h1M13 5h1M16 5h1M4 8h1M7 8h1M10 8h1M13 8h1M16 8h1M4 11h1M7 11h5M14 11h2"/></svg>
             <span data-i18n="sim.hint">Keyboard: A…' plays C4–F5 · Z/X = OCT−/OCT+ · Space = PLAY · 1–0 and R = buttons · arrows and , . = encoders.</span>
           </p>
-          <p class="sim-credit" data-i18n-html="sim.note">Recent Chrome, Edge or Firefox. Safari: no MIDI. Simulator UI in English. Emulator <a href="https://github.com/joakimeriksson/fm1-emu" target="_blank" rel="noopener">fm1-emu</a> (MIT).</p>
+          <p class="sim-credit" data-i18n-html="sim.note">Recent Chrome, Edge or Firefox. Safari: no MIDI. Simulator UI in English. Sillage: <a href="https://github.com/evanyerburgh/niagara-drift" target="_blank" rel="noopener">Niagara Drift host build</a> (GPL-3.0); Redoutable: <a href="https://github.com/joakimeriksson/fm1-emu" target="_blank" rel="noopener">fm1-emu</a> (MIT).</p>
           <p class="sim-shift"><b>SEL = Shift</b> — <span data-i18n="sim.shift">Hold SEL with the mouse (or one finger), then play the second control on the keyboard or with another finger.</span></p>
           <p class="sim-native"><a href="#natif" data-i18n="sim.nativeLink">Audio dropping out? Try the native version (Windows / Linux / macOS) ↓</a></p>
         </div>

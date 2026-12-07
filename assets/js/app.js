@@ -142,7 +142,7 @@
   }
 
   function embedUrl(fw) {
-    return "sim/?fw=" + encodeURIComponent(fw) + "&embed=1";
+    return fw === "redoutable" ? "sim/?fw=redoutable&embed=1" : "sillage-demo/?embed=1";
   }
 
   function setFirmware(fw, reload) {
@@ -157,8 +157,8 @@
       posterImg.src = active.getAttribute("data-poster");
       posterImg.alt = "Aperçu du firmware " + firmwareLabel(currentFw);
     }
-    if (fullLink) fullLink.href = "sim/?fw=" + currentFw;
-    if (frame) frame.title = "Simulateur FM-1 — " + firmwareLabel(currentFw);
+    if (fullLink) fullLink.href = currentFw === "redoutable" ? "sim/?fw=redoutable" : "sillage-demo/";
+    if (frame) frame.title = currentFw === "redoutable" ? "FM-1 simulator — Redoutable" : "Sillage native demo";
     if (reload && launched) launchSim();
   }
 

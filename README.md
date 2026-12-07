@@ -16,6 +16,11 @@ Silicon macOS, for machines where the browser cannot keep up with the emulator.
 The page is plain HTML, CSS and JavaScript. No build step, no dependencies, no
 tracking.
 
+In the simulator, **Sillage** runs from a native WebAssembly host build
+(`sillage-demo/`, built from Sillage's `web/emu`), which is much lighter than
+CPU emulation. **Redoutable** runs the real `.fwsc` in fm1-emu. The `.fwsc`
+downloads stay available on both firmware cards.
+
 ## Preview locally
 
 ```sh
@@ -58,6 +63,7 @@ in `index.html` assume the user site. Update those if you use another URL.
 │   ├── fonts/                 # Barlow Semi Condensed (SIL OFL 1.1)
 │   └── img/{sillage,redoutable}/
 ├── downloads/                 # .fwsc builds + SHA256SUMS
+├── sillage-demo/              # native Sillage 2.0.0 host build (GPL-3.0)
 ├── sim/                       # fm1-emu web simulator (MIT) + both packages
 │   ├── index.html             # lightly rebranded, otherwise upstream
 │   ├── custom.css             # embed framing
@@ -95,6 +101,23 @@ refresh it, copy the upstream `web-sim/` files into `sim/`, then re-apply the
 rebranding in `sim/index.html` and keep `sim/custom.css`, `sim/firmwares.json`
 and the `.fwsc` packages.
 
+## Rebuilding the Sillage native demo
+
+The Sillage tab uses the Emscripten host build, not the `.fwsc` emulator:
+
+```sh
+source ~/emsdk/emsdk_env.sh
+cd ~/Documents/sillage
+OM_VERSION=2.0.0 sh web/emu/build.sh
+```
+
+Copy `build/emu/omni.wasm`, `build/emu/worklet.js` and `build/emu/fonts/` into
+`sillage-demo/`. When refreshing `sillage-demo/index.html`, keep the compact
+gtredlink wrapper (the extra `<style>`, the native header and the removed
+marketing guide/footer) — copying the raw page would bring back the Niagara
+Drift landing page. The page is GPL-3.0 (Sillage and Niagara Drift); the
+fm1-emu simulator used for Redoutable is MIT.
+
 ## Editing the copy
 
 The static HTML is in English. `assets/js/i18n.js` holds the French and
@@ -113,6 +136,10 @@ A manual toggle overrides that and is stored in `localStorage` under
   Source and licensing notes are in each repository.
 - **fm1-emu** — © 2026 Joakim Eriksson, **MIT**. The simulator files in `sim/`
   are reused unchanged except for the page header/footer and the catalog.
+- **Sillage native demo** — Sillage © 2026 gtredlink, **GPL-3.0-only**; its
+  host panel and simulator are from **Niagara Drift** by Evan Yerburgh,
+  **GPL-3.0-only**, built with **Emscripten**. The `sillage-demo/` page is a
+  compact wrapper around that build.
 - **Barlow Semi Condensed** — SIL Open Font License 1.1, see
   `assets/fonts/Barlow-OFL.txt`.
 - **M-VAVE** and **FM-1** are trademarks of their respective owners. This is
