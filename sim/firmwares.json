@@ -1,0 +1,26 @@
+{
+  "note": "gtredlink's FM-1 firmwares, hosted with the fm1-emu web simulator (MIT).",
+  "default": "sillage",
+  "firmwares": [
+    {
+      "id": "sillage",
+      "name": "Sillage",
+      "version": "2.0.0",
+      "author": "gtredlink",
+      "license": "GPL-3.0-only",
+      "about": "Sillage v2.0.0 — 72 generative Worlds, Harmonic Brain, 24 voices, 13 drum kits, 5 live stems, Euclidean grooves, long-form Director, dual-core FX and a Midnight-Ocean 240×240 UI.",
+      "package": "./sillage-2.0.0.fwsc",
+      "repo": "https://github.com/gtredlink/sillage"
+    },
+    {
+      "id": "redoutable",
+      "name": "REDOUTABLE",
+      "version": "0.2.0",
+      "author": "gtredlink",
+      "license": "GPL-3.0-only",
+      "about": "REDOUTABLE v0.2.0 — block-based live coding for the FM-1: 8 tracks, 6 chainable Strudel blocks, 64 voices (32 classic + 32 math formulas), 24 genre packs, 4 scenes, song arranger, stereo FX and ROM help.",
+      "package": "./redoutable-0.2.0.fwsc",
+      "repo": "https://github.com/gtredlink/redoutable"
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gtredlink — Sillage &amp; Redoutable, deux firmwares pour la M-VAVE FM-1</title>
+<meta name="description" content="Sillage et Redoutable : deux firmwares open source pour la M-VAVE FM-1. Ambient génératif ou live-coding à blocs, à flasher sur le matériel ou à essayer dans le simulateur du navigateur.">
+<meta name="theme-color" content="#06090f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gtredlink — deux firmwares pour la M-VAVE FM-1">
+<meta property="og:description" content="Sillage : ambient, lo-fi et cinéma génératif. Redoutable : live-coding à blocs, 8 pistes et 64 voix. Simulateur WebAssembly inclus.">
+<meta property="og:url" content="https://gtredlink.github.io/">
+<meta property="og:image" content="https://gtredlink.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="gtredlink · FM-1 Lab">
+<meta property="og:image:alt" content="Sillage et Redoutable, deux firmwares pour la M-VAVE FM-1">
+<link rel="canonical" href="https://gtredlink.github.io/">
+<meta name="author" content="gtredlink">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="gtredlink — Sillage &amp; Redoutable pour la M-VAVE FM-1">
+<meta name="twitter:description" content="Deux firmwares open source, un simulateur WebAssembly pour les essayer sans matériel.">
+<meta name="twitter:image" content="https://gtredlink.github.io/og.png">
+<meta name="twitter:image:alt" content="Sillage et Redoutable, deux firmwares pour la M-VAVE FM-1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/BarlowSemiCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/BarlowSemiCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  try {
+    var saved = localStorage.getItem('gtredlink.lang');
+    if (saved === 'en' || saved === 'fr') {
+      document.documentElement.dataset.lang = saved;
+      document.documentElement.lang = saved;
+    }
+    document.documentElement.classList.add('js');
+  } catch (e) { document.documentElement.classList.add('js'); }
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="nav.skip">Aller au contenu</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="gtredlink — accueil">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <path d="M3 19c3.5-12 6-12 9.5-3.5S19 28 22.5 17 27 6 29 11"/>
+        </svg>
+      </span>
+      <span class="brand-text">gtredlink<span>FM-1 Lab</span></span>
+    </a>
+
+    <nav class="mainnav" aria-label="Navigation principale">
+      <a href="#firmwares" data-i18n="nav.firmwares">Firmwares</a>
+      <a href="#simulateur" data-i18n="nav.sim">Simulateur</a>
+      <a href="#comparer" data-i18n="nav.compare">Comparer</a>
+      <a href="#installer" data-i18n="nav.install">Installer</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+      <a class="gh-btn" href="https://github.com/gtredlink" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.eyebrow">M-VAVE FM-1 · firmware libre · AC7911</span></p>
+        <h1 data-i18n-html="hero.title"><span class="line">Deux firmwares.</span><br><span class="grad">Une seule petite FM-1.</span></h1>
+        <p class="lead" data-i18n="hero.lead">Sillage en fait une machine ambient et cinématique générative. Redoutable, un studio de live-coding à blocs. Deux univers open source, à flasher sur la FM-1 ou à essayer tout de suite dans le navigateur.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#simulateur">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5L5 3.5Z"/></svg>
+            <span data-i18n="hero.cta1">Essayer le simulateur</span>
+          </a>
+          <a class="btn btn-ghost" href="#firmwares">
+            <span data-i18n="hero.cta2">Explorer les firmwares</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+        <p class="fineprint">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.8 14 5v6L8 14.2 2 11V5l6-3.2Z"/><path d="m2 5 6 3.2L14 5M8 8.2v6"/></svg>
+          <span data-i18n="hero.note">Simulateur WebAssembly · aucun pilote · le son démarre au clic</span>
+        </p>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <span class="glow glow-a"></span>
+        <span class="glow glow-b"></span>
+        <div class="screen-card sc-sillage">
+          <div class="screen-bar"><span class="dot dot-gold"></span><span>SILLAGE</span><span>v2.0</span></div>
+          <img src="assets/img/sillage/home.png" width="240" height="240" alt="">
+        </div>
+        <div class="screen-card sc-redoutable">
+          <div class="screen-bar"><span class="dot dot-cyan"></span><span>REDOUTABLE</span><span>v0.2</span></div>
+          <img src="assets/img/redoutable/main.png" width="240" height="240" alt="">
+        </div>
+        <span class="hero-chip chip-a" data-i18n="hero.chip1">72 Worlds</span>
+        <span class="hero-chip chip-b" data-i18n="hero.chip2">64 voix</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="stats reveal">
+        <div><dt>2</dt><dd data-i18n="hero.stat1">firmwares maison</dd></div>
+        <div><dt>72</dt><dd data-i18n="hero.stat2">Worlds dans Sillage</dd></div>
+        <div><dt>64</dt><dd data-i18n="hero.stat3">voix dans Redoutable</dd></div>
+        <div><dt>240<small>×</small>240</dt><dd data-i18n="hero.stat4">écran émulé</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="firmwares">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="fw.eyebrow">Les firmwares</p>
+        <h2 data-i18n-html="fw.title">Deux philosophies,<br><span class="grad">le même matériel.</span></h2>
+        <p class="lead" data-i18n="fw.lead">La FM-1 tient dans une poche, mais ses deux cœurs à 240 MHz et son écran 240×240 laissent de la place à l’imagination. Voici deux façons très différentes de l’habiter.</p>
+      </div>
+
+      <div class="fw-grid">
+        <article class="fw-card fw-sillage reveal">
+          <div class="fw-top">
+            <div class="fw-id">
+              <img class="fw-icon" src="assets/img/sillage/splash.png" width="240" height="240" alt="Logo Sillage">
+              <div>
+                <h3>Sillage</h3>
+                <p class="fw-tagline" data-i18n="fw.sillage.tagline">Ambient · Lo-Fi · Cinéma · Génératif</p>
+              </div>
+            </div>
+            <span class="pill pill-gold">v2.0.0</span>
+          </div>
+          <p class="fw-desc" data-i18n="fw.sillage.desc">Un monde par preset. Sillage génère des paysages sonores complets — drones, basse, harmonie, mélodie, batterie — et garde tout musicalement verrouillé grâce à son Harmonic Brain. Tournez PRESETS, appuyez sur PLAY, laissez respirer.</p>
+          <ul class="fw-list">
+            <li data-i18n="fw.sillage.f1">72 Worlds en 8 familles, 14 progressions, 13 kits de batterie.</li>
+            <li data-i18n="fw.sillage.f2">Moteur Analog 3 et 24 voix équilibrées, 5 stems indépendants.</li>
+            <li data-i18n="fw.sillage.f3">Séquenceur euclidien, Director long format, Evolve et User Seq.</li>
+            <li data-i18n="fw.sillage.f4">Réverb FDN 8 lignes, delay stéréo, Plaits et Rings sur le second cœur.</li>
+            <li data-i18n="fw.sillage.f5">UI Midnight Ocean, aide embarquée FR/EN, sync MIDI clock.</li>
+          </ul>
+          <div class="mini-gallery">
+            <button class="shot" type="button" data-full="assets/img/sillage/home_layers.png" data-caption="Sillage — HOME 2/3 · Layers"><img src="assets/img/sillage/home_layers.png" width="240" height="240" alt="Sillage, écran Layers"></button>
+            <button class="shot" type="button" data-full="assets/img/sillage/director.png" data-caption="Sillage — Director"><img src="assets/img/sillage/director.png" width="240" height="240" alt="Sillage, écran Director"></button>
+            <button class="shot" type="button" data-full="assets/img/sillage/live_fx.png" data-caption="Sillage — Master Live FX"><img src="assets/img/sillage/live_fx.png" width="240" height="240" alt="Sillage, écran Live FX"></button>
+          </div>
+          <div class="fw-actions">
+            <a class="btn btn-primary btn-sm" href="sim/?fw=sillage">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5L5 3.5Z"/></svg>
+              <span data-i18n="fw.try">Essayer</span>
+            </a>
+            <a class="btn btn-ghost btn-sm" href="downloads/sillage-2.0.0.fwsc" download>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10"/></svg>
+              <span data-i18n="fw.download">.fwsc</span>
+            </a>
+            <a class="link-arrow" href="https://github.com/gtredlink/sillage" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="fw-links">
+            <a href="https://github.com/gtredlink/sillage/blob/develop/SILLAGE_MANUAL.md" target="_blank" rel="noopener" data-i18n="fw.manualFr">Manuel FR</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/gtredlink/sillage/blob/develop/SILLAGE_MANUAL_EN.md" target="_blank" rel="noopener" data-i18n="fw.manualEn">Manual EN</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/gtredlink/sillage/releases/tag/v2.0.0" target="_blank" rel="noopener" data-i18n="fw.releaseS">Release v2.0.0</a>
+          </div>
+        </article>
+
+        <article class="fw-card fw-redoutable reveal">
+          <div class="fw-top">
+            <div class="fw-id">
+              <img class="fw-icon" src="assets/img/redoutable/splash.png" width="240" height="240" alt="Logo Redoutable">
+              <div>
+                <h3>Redoutable</h3>
+                <p class="fw-tagline" data-i18n="fw.redoutable.tagline">Live-coding · Strudel · 8 pistes</p>
+              </div>
+            </div>
+            <span class="pill pill-cyan">v0.2.0 <span class="pill-sub">dev</span></span>
+          </div>
+          <p class="fw-desc" data-i18n="fw.redoutable.desc">Écrivez la musique comme du code, sans clavier d’ordinateur. Huit pistes, six blocs Strudel chaînables par piste, quatre scènes et un arrangeur : Redoutable transforme les boutons de la FM-1 en terminal de live-coding.</p>
+          <ul class="fw-list">
+            <li data-i18n="fw.redoutable.f1">8 pistes indépendantes (MIDI ch. 1–8), 6 blocs chaînables par piste.</li>
+            <li data-i18n="fw.redoutable.f2">64 voix : 32 classiques + 32 formules mathématiques, 24 packs + INIT.</li>
+            <li data-i18n="fw.redoutable.f3">4 scènes A–D, arrangeur 8 pas, éditeur de notes, piano → code.</li>
+            <li data-i18n="fw.redoutable.f4">Delay stéréo, réverb, chorus, DJ filter, bitcrush et LFO 6 cibles.</li>
+            <li data-i18n="fw.redoutable.f5">Terminal live, aide ROM FR/EN, USB audio/MIDI, sauvegarde flash.</li>
+          </ul>
+          <div class="mini-gallery">
+            <button class="shot" type="button" data-full="assets/img/redoutable/edit-blocks.png" data-caption="Redoutable — EDIT 1/3 · Blocks"><img src="assets/img/redoutable/edit-blocks.png" width="240" height="240" alt="Redoutable, écran Blocks"></button>
+            <button class="shot" type="button" data-full="assets/img/redoutable/env-math.png" data-caption="Redoutable — ENV 2/2 · Math Sculpt"><img src="assets/img/redoutable/env-math.png" width="240" height="240" alt="Redoutable, écran Math Sculpt"></button>
+            <button class="shot" type="button" data-full="assets/img/redoutable/seq-song.png" data-caption="Redoutable — SEQ · Scenes &amp; Song"><img src="assets/img/redoutable/seq-song.png" width="240" height="240" alt="Redoutable, écran Song"></button>
+          </div>
+          <div class="fw-actions">
+            <a class="btn btn-primary btn-sm" href="sim/?fw=redoutable">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5L5 3.5Z"/></svg>
+              <span data-i18n="fw.try">Essayer</span>
+            </a>
+            <a class="btn btn-ghost btn-sm" href="downloads/redoutable-0.2.0.fwsc" download>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10"/></svg>
+              <span data-i18n="fw.download">.fwsc</span>
+            </a>
+            <a class="link-arrow" href="https://github.com/gtredlink/redoutable" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="fw-links">
+            <a href="https://github.com/gtredlink/redoutable/blob/develop/REDOUTABLE_MANUAL.md" target="_blank" rel="noopener" data-i18n="fw.manualFr">Manuel FR</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/gtredlink/redoutable/blob/develop/REDOUTABLE_MANUAL_EN.md" target="_blank" rel="noopener" data-i18n="fw.manualEn">Manual EN</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/gtredlink/redoutable/releases/tag/v0.1.0" target="_blank" rel="noopener" data-i18n="fw.releaseR">Release stable v0.1.0</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sim-section" id="simulateur">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="sim.eyebrow">Essayez sans matériel</p>
+        <h2 data-i18n-html="sim.title">La FM-1 dans<br><span class="grad">votre navigateur.</span></h2>
+        <p class="lead" data-i18n="sim.lead">Le simulateur émule le CPU pi32v2, l’écran 240×240, les boutons, les encodeurs et la sortie audio. Il charge le vrai firmware (.fwsc) dans WebAssembly. Cliquez sur Start : le son démarre après une interaction, comme toujours dans un navigateur.</p>
+      </div>
+
+      <div class="sim-panel reveal">
+        <div class="sim-toolbar">
+          <div class="sim-tabs" role="tablist" aria-label="Firmware">
+            <button class="sim-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="simStage" data-fw="sillage" data-poster="assets/img/sillage/home.png">Sillage <span>v2.0.0</span></button>
+            <button class="sim-tab" type="button" role="tab" aria-selected="false" aria-controls="simStage" data-fw="redoutable" data-poster="assets/img/redoutable/main.png">Redoutable <span>v0.2.0</span></button>
+          </div>
+          <div class="sim-tools">
+            <button class="tool-btn" id="simReload" type="button" title="Recharger le simulateur" aria-label="Recharger le simulateur">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5V6H9.5"/></svg>
+            </button>
+            <a class="tool-btn tool-link" id="simFull" href="sim/?fw=sillage" target="_blank" rel="noopener">
+              <span data-i18n="sim.full">Plein écran</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 10 10 6M6 3H3v3M10 13h3V10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="sim-stage" id="simStage" role="tabpanel" aria-label="Simulateur FM-1">
+          <div class="sim-poster" id="simPoster">
+            <img id="simPosterImg" src="assets/img/sillage/home.png" width="240" height="240" alt="Aperçu du firmware Sillage">
+            <div class="sim-poster-shade"></div>
+            <button class="sim-launch" id="simLaunch" type="button">
+              <span class="sim-play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5v9l7.5-4.5L5 3.5Z"/></svg></span>
+              <span data-i18n="sim.launch">Lancer le simulateur</span>
+            </button>
+            <p class="sim-poster-note" data-i18n="sim.loading">Chargement du firmware dans le navigateur…</p>
+            <noscript><p class="sim-noscript"><a href="sim/?fw=sillage">Ouvrir le simulateur FM-1</a></p></noscript>
+          </div>
+          <iframe id="simFrame" title="Simulateur FM-1 — Sillage" allow="autoplay; midi" hidden></iframe>
+        </div>
+
+        <div class="sim-foot">
+          <p class="sim-hint">
+            <svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2"/><path d="M4 5h1M7 5h1M10 5h1M13 5h1M16 5h1M4 8h1M7 8h1M10 8h1M13 8h1M16 8h1M4 11h1M7 11h5M14 11h2"/></svg>
+            <span data-i18n="sim.hint">Clavier : A…' joue C4–F5 · Z/X change d’octave · Espace lance PLAY · glissez les potards.</span>
+          </p>
+          <p class="sim-credit" data-i18n-html="sim.note">Chrome, Edge ou Firefox récent. Safari : pas de MIDI. Émulateur <a href="https://github.com/joakimeriksson/fm1-emu" target="_blank" rel="noopener">fm1-emu</a> (MIT).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="comparer">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="compare.eyebrow">Choisir</p>
+        <h2 data-i18n-html="compare.title">Lequel est fait<br><span class="grad">pour vous ?</span></h2>
+        <p class="lead" data-i18n="compare.lead">Les deux tournent sur la même FM-1 et partagent la même philosophie open source. Le bon choix dépend de ce que vous voulez faire au moment où vous allumez la machine.</p>
+      </div>
+
+      <div class="compare-wrap reveal">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Critère</span></th>
+              <th scope="col" class="th-sillage"><span class="th-dot dot-gold"></span>Sillage <span class="th-ver">v2.0.0</span></th>
+              <th scope="col" class="th-red"><span class="th-dot dot-cyan"></span>Redoutable <span class="th-ver">v0.2.0</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="compare.angle.label">Angle</th><td data-i18n="compare.angle.s">Ambient, lo-fi, cinéma, musique générative.</td><td data-i18n="compare.angle.r">Live-coding rythmique, club, IDM, expérimental.</td></tr>
+            <tr><th scope="row" data-i18n="compare.engine.label">Moteur</th><td data-i18n="compare.engine.s">24 voix, Analog 3, 13 kits, drones et FX sur le second cœur.</td><td data-i18n="compare.engine.r">64 voix, 32 classiques + 32 formules mathématiques, kits.</td></tr>
+            <tr><th scope="row" data-i18n="compare.material.label">Matière première</th><td data-i18n="compare.material.s">72 Worlds, 14 progressions, 8 familles musicales.</td><td data-i18n="compare.material.r">24 packs de genre + INIT, 6 grandes catégories.</td></tr>
+            <tr><th scope="row" data-i18n="compare.seq.label">Séquence</th><td data-i18n="compare.seq.s">Euclidien, groove, Evolve, Director et User Seq.</td><td data-i18n="compare.seq.r">6 blocs chaînables, 4 scènes A–D, arrangeur 8 pas.</td></tr>
+            <tr><th scope="row" data-i18n="compare.live.label">Contrôle live</th><td data-i18n="compare.live.s">5 stems, mutes, macros de présence, dispersion des hits.</td><td data-i18n="compare.live.r">Mutes 8 pistes, TEST solo, 4 potards, piano → code.</td></tr>
+            <tr><th scope="row" data-i18n="compare.fx.label">Effets</th><td data-i18n="compare.fx.s">Réverb FDN 8 lignes, delay stéréo, Plaits, Rings.</td><td data-i18n="compare.fx.r">Delay, réverb, chorus, DJ filter, bitcrush, LFO 6 cibles.</td></tr>
+            <tr><th scope="row" data-i18n="compare.ui.label">Interface</th><td data-i18n="compare.ui.s">Midnight Ocean, cartes en verre, aide FR/EN.</td><td data-i18n="compare.ui.r">Terminal live, code couleur, aide ROM FR/EN.</td></tr>
+            <tr><th scope="row" data-i18n="compare.best.label">Idéal pour</th><td data-i18n="compare.best.s">Composer sans réfléchir, laisser tourner, sculpter une ambiance.</td><td data-i18n="compare.best.r">Écrire des motifs, improviser, casser les rythmes.</td></tr>
+            <tr><th scope="row" data-i18n="compare.license.label">Licence</th><td>GPL-3.0-only</td><td>GPL-3.0-only</td></tr>
+            <tr><th scope="row" data-i18n="compare.sim.label">Simulateur</th><td data-i18n="compare.sim.s">Oui, dans le navigateur.</td><td data-i18n="compare.sim.r">Oui, dans le navigateur.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note reveal" data-i18n="compare.note">Vous pouvez passer de l’un à l’autre en reflashant la FM-1. Sauvegardez vos patches avant chaque mise à jour.</p>
+    </div>
+  </section>
+
+  <section class="section" id="galerie">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="gallery.eyebrow">En images</p>
+        <h2 data-i18n-html="gallery.title">240×240,<br><span class="grad">deux esthétiques.</span></h2>
+        <p class="lead" data-i18n="gallery.lead">Captures réelles de l’émulateur, sans retouche. Cliquez sur un écran pour l’agrandir.</p>
+      </div>
+
+      <div class="gallery-block reveal">
+        <div class="gallery-head">
+          <h3><span class="th-dot dot-gold"></span>Sillage</h3>
+          <a class="link-arrow" href="sim/?fw=sillage">Simulateur <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="gallery">
+          <button class="shot" type="button" data-full="assets/img/sillage/home.png" data-caption="Sillage — HOME 1/3 · Cockpit"><img src="assets/img/sillage/home.png" width="240" height="240" alt="Sillage, cockpit"><span>HOME · Cockpit</span></button>
+          <button class="shot" type="button" data-full="assets/img/sillage/director.png" data-caption="Sillage — SEQ 6/6 · Director"><img src="assets/img/sillage/director.png" width="240" height="240" alt="Sillage, Director"><span>Director</span></button>
+          <button class="shot" type="button" data-full="assets/img/sillage/bass_line.png" data-caption="Sillage — EDIT 4/4 · Bass Line"><img src="assets/img/sillage/bass_line.png" width="240" height="240" alt="Sillage, Bass Line"><span>Bass Line</span></button>
+          <button class="shot" type="button" data-full="assets/img/sillage/live_fx.png" data-caption="Sillage — FX 3/3 · Master Live FX"><img src="assets/img/sillage/live_fx.png" width="240" height="240" alt="Sillage, Live FX"><span>Live FX</span></button>
+          <button class="shot" type="button" data-full="assets/img/sillage/euclid.png" data-caption="Sillage — SEQ 2/5 · Euclid"><img src="assets/img/sillage/euclid.png" width="240" height="240" alt="Sillage, Euclid"><span>Euclid</span></button>
+          <button class="shot" type="button" data-full="assets/img/sillage/help.png" data-caption="Sillage — aide contextuelle FR/EN"><img src="assets/img/sillage/help.png" width="240" height="240" alt="Sillage, aide"><span>Aide FR/EN</span></button>
+        </div>
+      </div>
+
+      <div class="gallery-block reveal">
+        <div class="gallery-head">
+          <h3><span class="th-dot dot-cyan"></span>Redoutable</h3>
+          <a class="link-arrow" href="sim/?fw=redoutable">Simulateur <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="gallery">
+          <button class="shot" type="button" data-full="assets/img/redoutable/main.png" data-caption="Redoutable — HOME · Live Code"><img src="assets/img/redoutable/main.png" width="240" height="240" alt="Redoutable, live code"><span>Live Code</span></button>
+          <button class="shot" type="button" data-full="assets/img/redoutable/edit-blocks.png" data-caption="Redoutable — EDIT 1/3 · Blocks"><img src="assets/img/redoutable/edit-blocks.png" width="240" height="240" alt="Redoutable, blocks"><span>Blocks</span></button>
+          <button class="shot" type="button" data-full="assets/img/redoutable/edit-notes.png" data-caption="Redoutable — EDIT 2/3 · Step Notes"><img src="assets/img/redoutable/edit-notes.png" width="240" height="240" alt="Redoutable, step notes"><span>Step Notes</span></button>
+          <button class="shot" type="button" data-full="assets/img/redoutable/env-voices.png" data-caption="Redoutable — ENV 1/2 · 64 Voices"><img src="assets/img/redoutable/env-voices.png" width="240" height="240" alt="Redoutable, voix"><span>64 Voices</span></button>
+          <button class="shot" type="button" data-full="assets/img/redoutable/env-math.png" data-caption="Redoutable — ENV 2/2 · Math Sculpt"><img src="assets/img/redoutable/env-math.png" width="240" height="240" alt="Redoutable, math"><span>Math Sculpt</span></button>
+          <button class="shot" type="button" data-full="assets/img/redoutable/fx-reverb.png" data-caption="Redoutable — FX 2/2 · Reverb &amp; Chorus"><img src="assets/img/redoutable/fx-reverb.png" width="240" height="240" alt="Redoutable, reverb"><span>Reverb</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="installer">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="install.eyebrow">Sur le matériel</p>
+        <h2 data-i18n-html="install.title">Flasher<br><span class="grad">la FM-1.</span></h2>
+        <p class="lead" data-i18n="install.lead">Un fichier .fwsc, un câble USB, et la FM-1 devient autre chose. Les deux firmwares s’installent de la même façon.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3 data-i18n="install.s1.title">Téléchargez le .fwsc</h3>
+          <p data-i18n="install.s1.text">Choisissez Sillage ou Redoutable. Les paquets de cette page sont les builds actuels ; les releases GitHub restent la référence pour l’historique.</p>
+          <div class="step-links">
+            <a href="downloads/sillage-2.0.0.fwsc" download>Sillage 2.0.0</a>
+            <a href="downloads/redoutable-0.2.0.fwsc" download>Redoutable 0.2.0</a>
+          </div>
+        </article>
+        <article class="step reveal">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3 data-i18n="install.s2.title">Mettez la FM-1 en mode mise à jour</h3>
+          <p data-i18n="install.s2.text">Branchez-la en USB et suivez la procédure du manuel. Sur Redoutable, maintenez OCT− + OCT+ pendant 5 secondes. La procédure peut varier selon la version.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3 data-i18n="install.s3.title">Flashez</h3>
+          <p data-i18n="install.s3.text">Utilisez m-flasher sous Linux, ou l’installateur Web de la communauté. Gardez la FM-1 branchée jusqu’au redémarrage. Le firmware d’origine reste restaurable.</p>
+          <div class="step-links">
+            <a href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca / m-flasher ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="warn reveal">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2 18 17H2L10 2Z"/><path d="M10 7v4M10 14v.01"/></svg>
+        <p data-i18n="install.warn">Sauvegardez vos patches avant toute mise à jour. Un flash interrompu peut nécessiter une restauration ; lisez le manuel et gardez la FM-1 branchée.</p>
+      </div>
+
+      <div class="install-links reveal">
+        <a href="https://github.com/gtredlink/sillage/blob/develop/SILLAGE_MANUAL.md" target="_blank" rel="noopener"><span data-i18n="install.manualS">Manuel Sillage FR</span> <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/gtredlink/redoutable/blob/develop/REDOUTABLE_MANUAL.md" target="_blank" rel="noopener"><span data-i18n="install.manualR">Manuel Redoutable FR</span> <span aria-hidden="true">↗</span></a>
+        <a href="downloads/SHA256SUMS" target="_blank" rel="noopener"><span data-i18n="install.sums">Empreintes SHA-256</span> <span aria-hidden="true">↗</span></a>
+        <a href="https://thefirmwarehub.com/" target="_blank" rel="noopener"><span data-i18n="install.hub">FM-1 Firmware Hub</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="commun">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="shared.eyebrow">Sous le capot</p>
+        <h2 data-i18n-html="shared.title">Faits pour durer,<br><span class="grad">pas pour verrouiller.</span></h2>
+        <p class="lead" data-i18n="shared.lead">Pas de compte, pas de cloud, pas de firmware opaque. Du code, des manuels, des outils, et une petite machine qui fait beaucoup de bruit.</p>
+      </div>
+
+      <div class="values">
+        <article class="value reveal">
+          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13 4l-2 16"/></svg></span>
+          <h3 data-i18n="shared.v1.title">100 % open source</h3>
+          <p data-i18n="shared.v1.text">GPL-3.0-only. Le code, les manuels et les outils de build sont sur GitHub, avec les crédits et les licences tierces.</p>
+        </article>
+        <article class="value reveal">
+          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 17a4 4 0 0 1 .6-7.95A6 6 0 0 1 16.5 7.5 4.5 4.5 0 0 1 19 16.5H7"/><path d="m9 14 3 3 3-3"/></svg></span>
+          <h3 data-i18n="shared.v2.title">Rien à installer pour essayer</h3>
+          <p data-i18n="shared.v2.text">Le simulateur tourne en local dans le navigateur, en WebAssembly. Aucun pilote, aucun compte, aucun envoi de vos sauvegardes.</p>
+        </article>
+        <article class="value reveal">
+          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span>
+          <h3 data-i18n="shared.v3.title">Un héritage assumé</h3>
+          <p data-i18n="shared.v3.text">Felucca, Niagara Drift, fm1-emu, Mutable Instruments, Mutable’s Plaits et Rings : les crédits complets sont dans LICENSING.md.</p>
+        </article>
+        <article class="value reveal">
+          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg></span>
+          <h3 data-i18n="shared.v4.title">Testé à l’oreille</h3>
+          <p data-i18n="shared.v4.text">Développement assisté par IA, mais validé sur une vraie FM-1 : chaque écran, chaque voix, chaque kit est écouté avant de sortir.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="gtredlink — accueil">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M3 19c3.5-12 6-12 9.5-3.5S19 28 22.5 17 27 6 29 11"/></svg></span>
+        <span class="brand-text">gtredlink<span>FM-1 Lab</span></span>
+      </a>
+      <p data-i18n="footer.tagline">Deux firmwares pour la M-VAVE FM-1, un simulateur, et beaucoup de bruit organisé.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.fw">Firmwares</h4>
+      <a href="https://github.com/gtredlink/sillage" target="_blank" rel="noopener">Sillage <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/gtredlink/redoutable" target="_blank" rel="noopener">Redoutable <span aria-hidden="true">↗</span></a>
+      <a href="#simulateur" data-i18n="footer.sim">Simulateur</a>
+      <a href="#comparer" data-i18n="footer.compare">Comparer</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.res">Ressources</h4>
+      <a href="https://github.com/gtredlink/sillage/blob/develop/SILLAGE_MANUAL_EN.md" target="_blank" rel="noopener">Sillage manual <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/gtredlink/redoutable/blob/develop/REDOUTABLE_MANUAL_EN.md" target="_blank" rel="noopener">Redoutable manual <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/joakimeriksson/fm1-emu" target="_blank" rel="noopener">fm1-emu <span aria-hidden="true">↗</span></a>
+      <a href="https://thefirmwarehub.com/" target="_blank" rel="noopener">Firmware Hub <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.license">Licence</h4>
+      <a href="https://github.com/gtredlink/sillage/blob/develop/LICENSE" target="_blank" rel="noopener">GPL-3.0-only <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/gtredlink/sillage/blob/develop/LICENSING.md" target="_blank" rel="noopener">Licensing <span aria-hidden="true">↗</span></a>
+      <a href="sim/LICENSE" target="_blank" rel="noopener">fm1-emu · MIT <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p data-i18n="footer.disclaimer">M-VAVE et FM-1 sont des marques de leurs propriétaires. Projet communautaire non affilié, non endorsé.</p>
+    <p>© <span id="year">2026</span> gtredlink · Damien C.</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Aperçu de l’écran">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fermer">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <p id="lightboxCaption"></p>
+</dialog>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
