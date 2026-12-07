@@ -221,7 +221,7 @@ class Fm1 extends AudioWorkletProcessor {
     this.short = (this.short || 0) + (have < n ? 1 : 0);
     this.reportFrames += n;
     this.reportCalls++;
-    if (this.reportFrames >= sampleRate / 30) {
+    if (this.reportFrames >= sampleRate / 20) {
       const flashRevision = this.observeFlash();
       if (flashRevision !== this.flashRevision && now() - this.lastSnapshot >= 1000 &&
           now() - this.flashChangedAt >= 250 && !this.snapshots.length) {
