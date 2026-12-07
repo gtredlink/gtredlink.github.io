@@ -4,9 +4,9 @@ Landing page for **Sillage** and **Redoutable**, two custom firmwares for the
 **M-VAVE FM-1**, with the [fm1-emu](https://github.com/joakimeriksson/fm1-emu)
 WebAssembly simulator embedded so visitors can try both without hardware.
 
-- **Sillage** — generative ambient / lo-fi / cinematic firmware.  
+- **Sillage**: generative ambient / lo-fi / cinematic firmware.  
   <https://github.com/gtredlink/sillage>
-- **Redoutable** — block-based live-coding firmware, 8 tracks, 64 voices.
+- **Redoutable**: block-based live-coding firmware, 8 tracks, 64 voices.
   Work in progress, inspired by Strudel, Sonic Pi, Loopmaster and FoxDot.  
   <https://github.com/gtredlink/redoutable>
 
@@ -114,7 +114,7 @@ OM_VERSION=2.0.0 sh web/emu/build.sh
 Copy `build/emu/omni.wasm` and `build/emu/worklet.js` into `sillage-demo/` under
 versioned names (`omni-2.0.0.wasm`, `worklet-2.0.0.js`, referenced by the page). When refreshing `sillage-demo/index.html`, keep the compact
 gtredlink wrapper (the extra `<style>`, the native header and the removed
-marketing guide/footer) — copying the raw page would bring back the Niagara
+marketing guide/footer). Copying the raw page would bring back the Niagara
 Drift landing page. The page is GPL-3.0 (Sillage and Niagara Drift); the
 fm1-emu simulator used for Redoutable is MIT.
 
@@ -132,15 +132,15 @@ A manual toggle overrides that and is stored in `localStorage` under
 
 ## Credits and licences
 
-- **Sillage** and **Redoutable** — © 2026 gtredlink, **GPL-3.0-only**.
+- **Sillage** and **Redoutable**: © 2026 gtredlink, **GPL-3.0-only**.
   Source and licensing notes are in each repository.
-- **fm1-emu** — © 2026 Joakim Eriksson, **MIT**. The simulator files in `sim/`
+- **fm1-emu**: © 2026 Joakim Eriksson, **MIT**. The simulator files in `sim/`
   are reused unchanged except for the page header/footer and the catalog.
-- **Sillage native demo** — Sillage © 2026 gtredlink, **GPL-3.0-only**; its
+- **Sillage native demo**: Sillage © 2026 gtredlink, **GPL-3.0-only**; its
   host panel and simulator are from **Niagara Drift** by Evan Yerburgh,
   **GPL-3.0-only**, built with **Emscripten**. The `sillage-demo/` page is a
   compact wrapper around that build.
-- **Barlow Semi Condensed** — SIL Open Font License 1.1, see
+- **Barlow Semi Condensed**: SIL Open Font License 1.1, see
   `assets/fonts/Barlow-OFL.txt`.
 - **M-VAVE** and **FM-1** are trademarks of their respective owners. This is
   an independent community project, not affiliated with or endorsed by M-VAVE.

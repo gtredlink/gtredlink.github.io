@@ -1,4 +1,4 @@
-/* gtredlink · FM-1 Lab — page behaviour (no dependencies). */
+/* gtredlink · FM-1 Lab · page behaviour (no dependencies). */
 (function () {
   "use strict";
 
@@ -158,7 +158,7 @@
       posterImg.alt = "Aperçu du firmware " + firmwareLabel(currentFw);
     }
     if (fullLink) fullLink.href = currentFw === "redoutable" ? "sim/?fw=redoutable" : "sillage-demo/";
-    if (frame) frame.title = currentFw === "redoutable" ? "FM-1 simulator — Redoutable" : "Sillage native demo";
+    if (frame) frame.title = currentFw === "redoutable" ? "Redoutable FM-1 simulator" : "Sillage native demo";
     if (reload && launched) launchSim();
   }
 
