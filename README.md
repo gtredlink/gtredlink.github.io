@@ -111,8 +111,8 @@ cd ~/Documents/sillage
 OM_VERSION=2.0.0 sh web/emu/build.sh
 ```
 
-Copy `build/emu/omni.wasm`, `build/emu/worklet.js` and `build/emu/fonts/` into
-`sillage-demo/`. When refreshing `sillage-demo/index.html`, keep the compact
+Copy `build/emu/omni.wasm` and `build/emu/worklet.js` into `sillage-demo/` under
+versioned names (`omni-2.0.0.wasm`, `worklet-2.0.0.js`, referenced by the page). When refreshing `sillage-demo/index.html`, keep the compact
 gtredlink wrapper (the extra `<style>`, the native header and the removed
 marketing guide/footer) — copying the raw page would bring back the Niagara
 Drift landing page. The page is GPL-3.0 (Sillage and Niagara Drift); the
