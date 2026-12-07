@@ -1,9 +1,9 @@
 {
   "note": "gtredlink's FM-1 firmwares, hosted with the fm1-emu web simulator (MIT).",
-  "default": "sillage",
+  "default": "sillage-2.0.0",
   "firmwares": [
     {
-      "id": "sillage",
+      "id": "sillage-2.0.0",
       "name": "Sillage",
       "version": "2.0.0",
       "author": "gtredlink",
@@ -13,7 +13,7 @@
       "repo": "https://github.com/gtredlink/sillage"
     },
     {
-      "id": "redoutable",
+      "id": "redoutable-0.2.0",
       "name": "REDOUTABLE",
       "version": "0.2.0",
       "author": "gtredlink",

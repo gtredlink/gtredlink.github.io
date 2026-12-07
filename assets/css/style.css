@@ -605,6 +605,12 @@ h4 { font-size: 1rem; }
     radial-gradient(45% 60% at 50% 45%, rgba(53, 230, 195, 0.09), transparent 70%),
     #05080d;
 }
+.sim-poster.is-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  height: auto;
+}
 .sim-poster::before {
   content: "";
   position: absolute; inset: 0;
@@ -633,6 +639,7 @@ h4 { font-size: 1rem; }
 }
 .sim-launch {
   position: absolute; z-index: 4;
+  text-decoration: none;
   display: inline-flex; align-items: center; gap: 11px;
   padding: 13px 20px 13px 14px;
   border: 0;

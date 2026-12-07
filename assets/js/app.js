@@ -127,28 +127,24 @@
   }
 
   /* ---------------------------------------------------------------- simulator */
-  var frame = document.getElementById("simFrame");
-  var poster = document.getElementById("simPoster");
   var posterImg = document.getElementById("simPosterImg");
-  var launchBtn = document.getElementById("simLaunch");
-  var reloadBtn = document.getElementById("simReload");
+  var launchLink = document.getElementById("simLaunch");
   var fullLink = document.getElementById("simFull");
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".sim-tab"));
   var currentFw = "sillage";
-  var launched = false;
 
   function firmwareLabel(fw) {
     return fw === "redoutable" ? "Redoutable" : "Sillage";
   }
 
-  function embedUrl(fw) {
-    return fw === "redoutable" ? "sim/?fw=redoutable&embed=1&latency=playback" : "sillage-demo/?embed=1";
+  function fullSimUrl(fw) {
+    return fw === "redoutable"
+      ? "sim/?fw=redoutable-0.2.0&latency=playback"
+      : "sillage-demo/";
   }
 
-  function setFirmware(fw, reload) {
+  function setFirmware(fw) {
     currentFw = fw === "redoutable" ? "redoutable" : "sillage";
-    var stage = document.getElementById("simStage");
-    if (stage) stage.dataset.fw = currentFw;
     tabs.forEach(function (tab) {
       var on = tab.getAttribute("data-fw") === currentFw;
       tab.classList.toggle("is-active", on);
@@ -159,53 +155,19 @@
       posterImg.src = active.getAttribute("data-poster");
       posterImg.alt = "Aperçu du firmware " + firmwareLabel(currentFw);
     }
-    if (fullLink) fullLink.href = currentFw === "redoutable" ? "sim/?fw=redoutable&latency=playback" : "sillage-demo/";
-    if (frame) frame.title = currentFw === "redoutable" ? "Redoutable FM-1 simulator" : "Sillage native demo";
-    if (reload && launched) launchSim();
-  }
-
-  function launchSim() {
-    if (!frame || !poster) return;
-    poster.hidden = false;
-    poster.classList.add("is-loading");
-    if (launchBtn) launchBtn.disabled = true;
-    frame.hidden = true;
-
-    var showFrame = function () {
-      poster.hidden = true;
-      poster.classList.remove("is-loading");
-      frame.hidden = false;
-      if (launchBtn) launchBtn.disabled = false;
-      launched = true;
-    };
-
-    frame.onload = showFrame;
-    frame.src = embedUrl(currentFw);
-    /* The iframe's load event fires for the HTML page; the wasm keeps loading
-       behind the emulator's own Start button. This fallback only guards
-       against a cached page that never fires the event. */
-    window.setTimeout(function () {
-      if (frame.getAttribute("src") === embedUrl(currentFw) && frame.hidden) showFrame();
-    }, 5000);
+    var url = fullSimUrl(currentFw);
+    if (launchLink) launchLink.href = url;
+    if (fullLink) fullLink.href = url;
   }
 
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       var fw = tab.getAttribute("data-fw");
-      if (fw === currentFw) return;
-      setFirmware(fw, true);
+      if (fw !== currentFw) setFirmware(fw);
     });
   });
 
-  if (launchBtn) launchBtn.addEventListener("click", launchSim);
-  if (reloadBtn) {
-    reloadBtn.addEventListener("click", function () {
-      if (launched) launchSim();
-      else launchSim();
-    });
-  }
-
-  setFirmware("sillage", false);
+  setFirmware("sillage");
 
   /* ---------------------------------------------------------------- year */
   var year = document.getElementById("year");

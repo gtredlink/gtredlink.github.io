@@ -16,10 +16,16 @@ Silicon macOS, for machines where the browser cannot keep up with the emulator.
 The page is plain HTML, CSS and JavaScript. No build step, no dependencies, no
 tracking.
 
-In the simulator, **Sillage** runs from a native WebAssembly host build
-(`sillage-demo/`, built from Sillage's `web/emu`), which is much lighter than
-CPU emulation. **Redoutable** runs the real `.fwsc` in fm1-emu. The `.fwsc`
+The landing page's simulator card opens the full-screen player in a new tab.
+**Sillage** runs from a native WebAssembly host build (`sillage-demo/`, built
+from Sillage's `web/emu`), much lighter than CPU emulation; it also has a
+phone-sized touch surface and a complete how-to-play section below the
+controls. **Redoutable** runs the real `.fwsc` in fm1-emu. The `.fwsc`
 downloads stay available on both firmware cards.
+
+The simulator catalog uses versioned ids (`sillage-2.0.0`,
+`redoutable-0.2.0`) so a package saved in a visitor's browser for an older
+version is not silently reused.
 
 ## Preview locally
 
