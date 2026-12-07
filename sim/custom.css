@@ -2,6 +2,7 @@
    Keeps the upstream emulator intact; only the framing and the embed view change. */
 
 /* ---------------------------------------------------------------- full page */
+#panel { cursor: pointer; }
 header.site .logo { background: linear-gradient(135deg, #35e6c3, #63c7ff); color: #041411; }
 .sitenav a[href^="?"] { color: var(--ink); }
 .library .cards .what code { white-space: nowrap; }

@@ -413,6 +413,11 @@ header nav { z-index: 6; }
   .native-sub { color: #70828f; }
   .native-head a { margin-left: auto; color: #35e6c3; text-decoration: none; }
   .native-head a:hover { text-decoration: underline; }
+  .native-help { flex-basis: 100%; margin-top: 2px; color: #8fa3b2; font-size: 10px; line-height: 1.65; }
+  .native-help b { color: #35e6c3; }
+  .hit:hover { background: rgba(53, 230, 195, .075); box-shadow: inset 0 0 0 1px rgba(53, 230, 195, .35); }
+  .hit:active { background: rgba(53, 230, 195, .14); }
+  .hit.latched { background: rgba(242, 180, 90, .07); box-shadow: inset 0 0 0 2px rgba(242, 180, 90, .65); }
   html.embed .native-head { display: none !important; }
   html.embed main { padding: 0; }
   html.embed .native-credit { display: none !important; }
@@ -423,6 +428,62 @@ header nav { z-index: 6; }
     .native-sub { flex-basis: 100%; }
     .native-head a { margin-left: 0; }
   }
+  /* phones and touch screens: a large, finger-sized control surface replaces the tiny drawn panel */
+  .touch-ui { display: none; }
+  @media (max-width: 760px), (pointer: coarse) {
+    .device { display: none !important; }
+    .touch-ui {
+      display: block; max-width: 900px; margin: 0 auto 10px; padding: 12px;
+      border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.022);
+    }
+    .touch-go {
+      display: block; width: 100%; min-height: 46px; border: 0; border-radius: 11px;
+      background: linear-gradient(135deg, #35e6c3, #63c7ff); color: #041411;
+      font: 700 13px "Inter Tight", sans-serif; cursor: pointer;
+    }
+    .touch-go[hidden] { display: none; }
+    .touch-screen-wrap { display: flex; justify-content: center; margin: 10px 0 4px; }
+    #touchScreen {
+      width: min(64vw, 240px); height: auto; image-rendering: pixelated;
+      border: 1px solid var(--line-strong); border-radius: 8px; background: #000;
+    }
+    .touch-section { margin-top: 12px; }
+    .touch-section h3 {
+      margin: 0 0 6px; color: var(--faint); font: 600 9px "IBM Plex Mono", ui-monospace, monospace;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .touch-buttons { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .touch-btn {
+      min-height: 42px; padding: 4px; border: 1px solid var(--line); border-radius: 8px;
+      background: rgba(255,255,255,.035); color: #c3d0da;
+      font: 600 10px "IBM Plex Mono", ui-monospace, monospace; cursor: pointer;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    }
+    .touch-btn.held { background: rgba(53,230,195,.22); border-color: rgba(53,230,195,.5); color: #eafff9; }
+    .touch-btn.latched { background: rgba(242,180,90,.18); border-color: rgba(242,180,90,.7); color: #ffe8c5; }
+    .touch-keys { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+    .touch-key {
+      min-height: 42px; border: 1px solid #8d8f94; border-radius: 7px;
+      background: #d9dadc; color: #11151a;
+      font: 600 9px "IBM Plex Mono", ui-monospace, monospace; cursor: pointer;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    }
+    .touch-key.black { background: #1b2028; border-color: #070b11; color: #e8e8ea; }
+    .touch-key.held { background: #35e6c3; border-color: #35e6c3; color: #041411; }
+    .touch-knobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .touch-knob { display: grid; gap: 4px; text-align: center; }
+    .touch-knob span { color: var(--muted); font: 600 9px "IBM Plex Mono", ui-monospace, monospace; }
+    .touch-knob-pad {
+      height: 62px; border: 1px solid var(--line); border-radius: 10px;
+      background: rgba(255,255,255,.03); cursor: ns-resize; touch-action: none;
+      position: relative;
+    }
+    .touch-knob-pad::after {
+      content: "↕"; position: absolute; inset: 0; display: grid; place-items: center;
+      color: var(--faint); font: 600 14px "IBM Plex Mono", ui-monospace, monospace;
+    }
+    html.embed .native-head, html.embed .native-credit { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -430,6 +491,7 @@ header nav { z-index: 6; }
   <span class="native-badge">SILLAGE · NATIVE DEMO</span>
   <span class="native-sub">Host build in WebAssembly. The FM-1 screen shows the active page.</span>
   <a href="../">← gtredlink.github.io</a>
+  <div class="native-help"><b>Keys:</b> QWERTYUI / ASDFGHJK white · 1–0/- black · Z/X octave · Space PLAY · C SEL · V EDIT · Enter SAVE · Esc HOME · arrows knobs. Click/touch any control; Shift-click or right-click latches a button.</div>
 </div>
 <svg class="bands" id="bands" aria-hidden="true"><defs><clipPath id="bandclip" clipPathUnits="userSpaceOnUse"></clipPath></defs></svg>
 <div class="grain" aria-hidden="true"></div>
@@ -467,6 +529,15 @@ header nav { z-index: 6; }
   <a class="keys-link" href="#keys">Computer keys ↓</a>
   <button id="reset" type="button" aria-label="Factory reset" title="Factory reset: forget your sound and scenes, and start again from the factory settings">Reset</button>
 </div>
+
+<section class="touch-ui" aria-label="Touch controls">
+  <button class="touch-go" id="touchGo" type="button">Switch on</button>
+  <div class="touch-screen-wrap"><canvas id="touchScreen" width="240" height="240" aria-label="FM-1 screen"></canvas></div>
+  <div class="touch-section"><h3>Buttons</h3><div class="touch-buttons" id="touchButtons"></div></div>
+  <div class="touch-section"><h3>Keys</h3><div class="touch-keys" id="touchKeys"></div></div>
+  <div class="touch-section"><h3>Knobs</h3><div class="touch-knobs" id="touchKnobs"></div></div>
+</section>
+
 <p class="native-credit">Sillage host build (GPL-3.0) · host panel from <a href="https://github.com/evanyerburgh/niagara-drift" target="_blank" rel="noopener">Niagara Drift</a> by Evan Yerburgh · <a href="https://github.com/gtredlink/sillage" target="_blank" rel="noopener">source</a></p>
 <!--ACTIONS-->
 
@@ -673,6 +744,7 @@ keys.forEach((k) => hit(k));
 
 // ---------------------------------------------------------------- state and input
 let node = null, btnMask = 0, keyMask = 0, latched = 0, masterPos = 0.74;
+let syncTouchUI = null;
 // MASTER's turn (0..1) to the engine's level, as the device maps its pot (main_fm1.c): a square law over the
 // first 4/5 up to the clean top (3277), then the drive in a straight line to 4096
 const masterQ = t => Math.round(t < 0.8 ? 3277 * (t / 0.8) ** 2 : 3277 + (t - 0.8) / 0.2 * 819);
@@ -689,12 +761,14 @@ function syncButtons() {
     b.hit.classList.toggle("latched", !!(latched & (1 << b.bit)));
     b.hit.setAttribute("aria-pressed", m & (1 << b.bit) ? "true" : "false");
   }
+  if (syncTouchUI) syncTouchUI();
 }
 function syncKeys() {
   let m = 0;
   for (const k of keyHeldBy.values()) m |= 1 << k;
   if (m !== keyMask) { keyMask = m; send({ type: "keys", mask: m }); }
   keys.forEach((k, i) => k.g.classList.toggle("held", !!(m & (1 << i))));
+  if (syncTouchUI) syncTouchUI();
 }
 
 for (const b of Object.values(buttons)) {
@@ -816,9 +890,124 @@ addEventListener("blur", () => {
   syncButtons(); syncKeys();
 });
 
+// ---------------------------------------------------------------- touch controls (phones / coarse pointers)
+{
+  const tb = document.getElementById("touchButtons");
+  const tk = document.getElementById("touchKeys");
+  const tn = document.getElementById("touchKnobs");
+  const buttonRefs = [], keyRefs = [];
+
+  if (tb) {
+    for (const [label, b] of Object.entries(buttons)) {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "touch-btn";
+      el.textContent = label;
+      el.setAttribute("aria-label", label);
+      if (label === "SEL") {
+        // a tap latches SEL, so the next tap can be a shifted control
+        el.addEventListener("click", () => { latched ^= 1 << b.bit; syncButtons(); });
+      } else {
+        el.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          el.setPointerCapture(e.pointerId);
+          btnHeldBy.set("t" + e.pointerId, b.bit);
+          syncButtons();
+        });
+        const end = (e) => { if (btnHeldBy.delete("t" + e.pointerId)) syncButtons(); };
+        el.addEventListener("pointerup", end);
+        el.addEventListener("pointercancel", end);
+        el.addEventListener("lostpointercapture", end);
+      }
+      tb.appendChild(el);
+      buttonRefs.push({ el, bit: b.bit });
+    }
+  }
+
+  if (tk) {
+    const addKey = (i, black) => {
+      const n = (black ? BLACK_K.indexOf(i) : WHITE_K.indexOf(i)) + 1;
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "touch-key" + (black ? " black" : "");
+      el.textContent = (black ? "B" : "W") + n;
+      el.setAttribute("aria-label", (black ? "black" : "white") + " key " + n);
+      el.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        keyHeldBy.set("t" + e.pointerId, i);
+        syncKeys();
+      });
+      const end = (e) => { if (keyHeldBy.delete("t" + e.pointerId)) syncKeys(); };
+      el.addEventListener("pointerup", end);
+      el.addEventListener("pointercancel", end);
+      el.addEventListener("lostpointercapture", end);
+      tk.appendChild(el);
+      keyRefs.push({ el, i });
+    };
+    WHITE_K.forEach((i) => addKey(i, false));
+    BLACK_K.forEach((i) => addKey(i, true));
+  }
+
+  if (tn) {
+    for (const [label, role] of [["K1", "KNOB1"], ["K2", "KNOB2"], ["K3", "KNOB3"], ["K4", "KNOB4"],
+                                 ["SEL", "SELECT"], ["ALG", "ALGORITHM"], ["PRE", "PRESETS"], ["VOL", "MASTER"]]) {
+      const k = knobs[role];
+      if (!k) continue;
+      const wrap = document.createElement("div");
+      wrap.className = "touch-knob";
+      const lab = document.createElement("span");
+      lab.textContent = label;
+      const pad = document.createElement("div");
+      pad.className = "touch-knob-pad";
+      let last = null, acc = 0;
+      pad.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        pad.setPointerCapture(e.pointerId);
+        last = e.clientY;
+        acc = 0;
+      });
+      pad.addEventListener("pointermove", (e) => {
+        if (last === null) return;
+        acc += last - e.clientY;
+        last = e.clientY;
+        const n = Math.trunc(acc / 8);
+        if (n) { acc -= n * 8; turn(k, n); }
+      });
+      const end = () => { last = null; };
+      pad.addEventListener("pointerup", end);
+      pad.addEventListener("pointercancel", end);
+      pad.addEventListener("lostpointercapture", end);
+      wrap.append(lab, pad);
+      tn.appendChild(wrap);
+    }
+  }
+
+  syncTouchUI = () => {
+    for (const { el, bit } of buttonRefs) {
+      el.classList.toggle("held", !!(btnMask & (1 << bit)));
+      el.classList.toggle("latched", !!(latched & (1 << bit)));
+      el.setAttribute("aria-pressed", latched & (1 << bit) ? "true" : "false");
+    }
+    for (const { el, i } of keyRefs) el.classList.toggle("held", !!(keyMask & (1 << i)));
+  };
+
+  const go = document.getElementById("touchGo");
+  if (go) go.addEventListener("click", async () => {
+    if (go.disabled) return;
+    go.disabled = true;
+    go.textContent = "Starting…";
+    try { await switchOn(); go.hidden = true; }
+    catch (e) { go.disabled = false; go.textContent = "Switch on"; }
+  });
+
+  syncTouchUI();
+}
+
 // ---------------------------------------------------------------- screen and lights
 const ctx = document.getElementById("screen").getContext("2d");
 const img = ctx.createImageData(240, 240);
+const touchCtx = document.getElementById("touchScreen")?.getContext("2d");
 function drawScreen(fb) {
   const d = img.data;
   for (let i = 0; i < 240 * 240; i++) {
@@ -829,6 +1018,7 @@ function drawScreen(fb) {
     d[i * 4 + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
+  if (touchCtx) touchCtx.putImageData(img, 0, 0);
 }
 function drawLights(b, k, lv, kl) {
   for (const x of Object.values(buttons)) {

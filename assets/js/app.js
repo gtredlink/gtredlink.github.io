@@ -147,6 +147,8 @@
 
   function setFirmware(fw, reload) {
     currentFw = fw === "redoutable" ? "redoutable" : "sillage";
+    var stage = document.getElementById("simStage");
+    if (stage) stage.dataset.fw = currentFw;
     tabs.forEach(function (tab) {
       var on = tab.getAttribute("data-fw") === currentFw;
       tab.classList.toggle("is-active", on);
