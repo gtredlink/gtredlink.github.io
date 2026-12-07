@@ -19,7 +19,7 @@ window.SITE_I18N = {
     "nav.install": "Installer",
 
     "hero.eyebrow": "M-VAVE FM-1 · firmware libre · AC7911",
-    "hero.title": "<span class=\"line\">Deux firmwares.</span><br><span class=\"grad\">Une seule petite FM-1.</span>",
+    "hero.title": "<span class=\"line\">Deux firmwares.</span><br><span class=\"grad\">Un seul petit FM-1.</span>",
     "hero.lead": "Sillage en fait une machine ambient et cinématique générative. Redoutable, un studio de live-coding à blocs. Deux univers open source, à flasher sur la FM-1 ou à essayer tout de suite dans le navigateur.",
     "hero.cta1": "Essayer le simulateur",
     "hero.cta2": "Explorer les firmwares",
