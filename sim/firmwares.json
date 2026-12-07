@@ -18,7 +18,7 @@
       "version": "0.2.0",
       "author": "gtredlink",
       "license": "GPL-3.0-only",
-      "about": "REDOUTABLE v0.2.0 — block-based live coding for the FM-1: 8 tracks, 6 chainable Strudel blocks, 64 voices (32 classic + 32 math formulas), 24 genre packs, 4 scenes, song arranger, stereo FX and ROM help.",
+      "about": "REDOUTABLE v0.2.0 (work in progress) — block-based live coding for the FM-1, inspired by Strudel, Sonic Pi, Loopmaster and FoxDot: 8 tracks, 6 chainable Strudel blocks, 64 voices (32 classic + 32 math formulas), 24 genre packs, 4 scenes, song arranger, stereo FX and ROM help.",
       "package": "./redoutable-0.2.0.fwsc",
       "repo": "https://github.com/gtredlink/redoutable"
     }

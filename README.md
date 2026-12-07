@@ -6,8 +6,12 @@ WebAssembly simulator embedded so visitors can try both without hardware.
 
 - **Sillage** — generative ambient / lo-fi / cinematic firmware.  
   <https://github.com/gtredlink/sillage>
-- **Redoutable** — block-based live-coding firmware, 8 tracks, 64 voices.  
+- **Redoutable** — block-based live-coding firmware, 8 tracks, 64 voices.
+  Work in progress, inspired by Strudel, Sonic Pi, Loopmaster and FoxDot.  
   <https://github.com/gtredlink/redoutable>
+
+The page also has native-simulator instructions for Windows, Linux and Apple
+Silicon macOS, for machines where the browser cannot keep up with the emulator.
 
 The page is plain HTML, CSS and JavaScript. No build step, no dependencies, no
 tracking.
