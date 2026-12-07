@@ -139,7 +139,7 @@
 
   function fullSimUrl(fw) {
     return fw === "redoutable"
-      ? "sim/?fw=redoutable-0.2.0&latency=playback"
+      ? "sim/?fw=redoutable-0.2.0&latency=playback&v=3"
       : "sillage-demo/";
   }
 

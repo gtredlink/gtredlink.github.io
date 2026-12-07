@@ -561,9 +561,9 @@ header nav { z-index: 6; }
     <div>
       <h3>Keyboard</h3>
       <dl class="native-keys">
-        <div><dt>Q W E R T Y U I<br>A S D F G H J K</dt><dd>white keys</dd></div>
+        <div><dt data-native-keys="white">Q W E R T Y U I<br>A S D F G H J K</dt><dd>white keys</dd></div>
         <div><dt>1 2 3 4 5 6 7 8 9 0 -</dt><dd>black keys</dd></div>
-        <div><dt>Z / X</dt><dd>OCT− / OCT+</dd></div>
+        <div><dt data-native-keys="oct">Z / X</dt><dd>OCT− / OCT+</dd></div>
         <div><dt>Space</dt><dd>PLAY</dd></div>
         <div><dt>C / V / Enter / Esc</dt><dd>SEL / EDIT / SAVE / HOME</dd></div>
         <div><dt>← → ↑ ↓</dt><dd>SELECT / ALGORITHM</dd></div>
@@ -1269,6 +1269,18 @@ document.getElementById("reset").addEventListener("click", () => {
   still.addEventListener("change", () => requestAnimationFrame(tick));
   addEventListener("resize", () => { place(); draw(performance.now()); });
 })();
+</script>
+<script>
+  // The host panel listens to physical key positions. On a French browser,
+  // show the labels printed on an AZERTY keyboard instead of the US ones.
+  if (/^fr\b/i.test(navigator.language || "")) {
+    const help = document.querySelector(".native-help");
+    if (help) help.innerHTML = '<b>Keys:</b> AZERTYUI / QSDFGHJK white · 1–0/- black · W/X octave · Space PLAY · C SEL · V EDIT · Enter SAVE · Esc HOME · arrows knobs. Click/touch any control; Shift-click or right-click latches a button.';
+    const white = document.querySelector('[data-native-keys="white"]');
+    if (white) white.innerHTML = "A Z E R T Y U I<br>Q S D F G H J K";
+    const oct = document.querySelector('[data-native-keys="oct"]');
+    if (oct) oct.textContent = "W / X";
+  }
 </script>
 </body>
 </html>

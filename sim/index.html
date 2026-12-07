@@ -170,6 +170,9 @@
           <span class="w" style="grid-column-start:19">;<i>E5</i></span>
           <span class="w" style="grid-column-start:21">'<i>F5</i></span>
         </div>
+        <p class="note" id="azertyNote" hidden><b>AZERTY keyboard:</b> the emulator listens to the character, not the physical key.
+          The note keys are <b>Q Z S E D F T G Y H U J K O L P ; 4</b> (they type A S D F G T Y H U J K O L P ; ');
+          octave are <b>W / X</b>; the <b>1–0</b> buttons need Shift; the arrows turn the encoders.</p>
         <ul class="map" aria-label="Buttons and encoders">
           <li><kbd>Z</kbd> OCT−</li><li><kbd>X</kbd> OCT+</li><li><kbd>Space</kbd> PLAY</li><li><kbd>R</kbd> REC</li>
           <li><kbd>1</kbd> FX</li><li><kbd>2</kbd> SCL</li><li><kbd>3</kbd> ENV</li><li><kbd>4</kbd> LFO</li>
@@ -349,6 +352,7 @@
     </div>
   </div>
 </footer>
-<script type="module" src="main.js"></script>
+<script>if (/^fr\b/i.test(navigator.language || "")) document.getElementById("azertyNote").hidden = false;</script>
+<script type="module" src="main.js?v=3"></script>
 </body>
 </html>

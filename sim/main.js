@@ -20,10 +20,15 @@ const params = new URLSearchParams(location.search);
 const stored = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
 
-const catalog = await (await fetch("firmwares.json")).json();
+const catalog = await (await fetch("firmwares.json?v=3")).json();
 const byId = new Map(catalog.firmwares.map((f) => [f.id, f]));
 // the FM-1 Firmware Hub's ids too, where they differ (its cards link here with ?fw=<its id>)
 for (const f of catalog.firmwares) if (f.hub && !byId.has(f.hub)) byId.set(f.hub, f);
+// tolerate pre-versioned links and stored choices: ?fw=sillage / ?fw=redoutable
+for (const f of catalog.firmwares) {
+  if (f.id.startsWith("sillage-")) byId.set("sillage", f);
+  if (f.id.startsWith("redoutable-")) byId.set("redoutable", f);
+}
 // ?embed=1: only the device and its controls, for a window on another site (the inline script in
 // <head> set data-embed before the first paint; style.css hides the rest). It does not change the
 // firmware this browser starts with on the full page.
@@ -51,7 +56,7 @@ const memoryRecords = new Map();
 const saveMessage = (text, failed = false) => { saveStatus.textContent = text; saveStatus.dataset.error = String(failed); };
 const saveFailure = error => saveMessage(`Not saved in browser: ${error.message}. Export a backup to keep your changes.`, true);
 
-const wasm = await (await fetch("fm1_web.wasm")).arrayBuffer();   // the worklet gets its own copy
+const wasm = await (await fetch("fm1_web.wasm?v=3")).arrayBuffer();   // the worklet gets its own copy
 // (the panel's instance runs no machine: its JIT import is never called)
 const ui = (await WebAssembly.instantiate(wasm, { env: { fm1_jit_compile: () => 0 } })).instance.exports;
 // the panel drawn: 0 the FM-1's, 1 the SMK-37's (setBoard; the canvas takes its size)
@@ -880,7 +885,7 @@ function boot(options = {}) {
 // the audio graph: a context with the chosen buffer, the emulator's worklet node in it
 async function startAudio() {
   ac = new AudioContext({ sampleRate: 44100, latencyHint: latency });
-  await ac.audioWorklet.addModule("worklet.js");
+  await ac.audioWorklet.addModule("worklet.js?v=3");
   node = new AudioWorkletNode(ac, "fm1", { numberOfInputs: 0, outputChannelCount: [2] });
   node.connect(ac.destination);
   node.port.onmessage = onWorklet;
