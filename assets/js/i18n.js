@@ -83,7 +83,6 @@ window.SITE_I18N = {
     "sim.loading": "Chargement du firmware dans le navigateur…",
     "sim.hint": "Clavier : A…' joue C4–F5 · Z/X = OCT−/OCT+ · Espace = PLAY · 1–0 et R = boutons · flèches et , . = encodeurs.",
     "sim.shift": "Maintenez SEL au clic (ou un doigt), puis jouez la seconde commande au clavier ou avec un autre doigt.",
-    "sim.note": "Chrome, Edge ou Firefox récent. Safari : pas de MIDI. Interface du simulateur en anglais. Sillage : <a href=\"https://github.com/evanyerburgh/niagara-drift\" target=\"_blank\" rel=\"noopener\">host build Niagara Drift</a> (GPL-3.0) ; Redoutable : <a href=\"https://github.com/joakimeriksson/fm1-emu\" target=\"_blank\" rel=\"noopener\">fm1-emu</a> (MIT).",
     "sim.nativeLink": "Le son saccade ? Essayez la version native (Windows / Linux / macOS) ↓",
 
     "native.eyebrow": "Hors du navigateur",
@@ -259,7 +258,6 @@ window.SITE_I18N = {
     "sim.loading": "Loading the firmware in your browser…",
     "sim.hint": "Keyboard: A…' plays C4–F5 · Z/X = OCT−/OCT+ · Space = PLAY · 1–0 and R = buttons · arrows and , . = encoders.",
     "sim.shift": "Hold SEL with the mouse (or one finger), then play the second control on the keyboard or with another finger.",
-    "sim.note": "Recent Chrome, Edge or Firefox. Safari: no MIDI. Simulator UI in English. Sillage: <a href=\"https://github.com/evanyerburgh/niagara-drift\" target=\"_blank\" rel=\"noopener\">Niagara Drift host build</a> (GPL-3.0); Redoutable: <a href=\"https://github.com/joakimeriksson/fm1-emu\" target=\"_blank\" rel=\"noopener\">fm1-emu</a> (MIT).",
     "sim.nativeLink": "Audio dropping out? Try the native version (Windows / Linux / macOS) ↓",
 
     "native.eyebrow": "Outside the browser",
