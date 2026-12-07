@@ -19,7 +19,7 @@ window.SITE_I18N = {
     "nav.install": "Installer",
 
     "hero.eyebrow": "M-VAVE FM-1 · firmware libre · AC7911",
-    "hero.title": "<span class=\"line\">Deux firmwares.</span><br><span class=\"grad\">Un seul petit FM-1.</span>",
+    "hero.title": "<span class=\"line\">Deux firmwares.</span><br><span class=\"grad\">Pour le petit <span class=\"nowrap\">FM-1</span>.</span>",
     "hero.lead": "Sillage en fait une machine ambient et cinématique générative. Redoutable, un studio de live-coding à blocs encore en construction. Deux univers open source, à flasher sur la FM-1 ou à essayer tout de suite dans le navigateur.",
     "hero.cta1": "Essayer le simulateur",
     "hero.cta2": "Explorer les firmwares",
@@ -62,7 +62,8 @@ window.SITE_I18N = {
     "sim.full": "Plein écran",
     "sim.launch": "Lancer le simulateur",
     "sim.loading": "Chargement du firmware dans le navigateur…",
-    "sim.hint": "Clavier : A…' joue C4–F5 · Z/X change d’octave · Espace lance PLAY · glissez les potards.",
+    "sim.hint": "Clavier : A…' joue C4–F5 · Z/X = OCT−/OCT+ · Espace = PLAY · 1–0 et R = boutons · flèches et , . = encodeurs.",
+    "sim.shift": "Maintenez SEL au clic (ou un doigt), puis jouez la seconde commande au clavier ou avec un autre doigt.",
     "sim.note": "Chrome, Edge ou Firefox récent. Safari : pas de MIDI. Interface du simulateur en anglais. Émulateur <a href=\"https://github.com/joakimeriksson/fm1-emu\" target=\"_blank\" rel=\"noopener\">fm1-emu</a> (MIT).",
     "sim.nativeLink": "Le son saccade ? Essayez la version native (Windows / Linux / macOS) ↓",
 
@@ -175,7 +176,7 @@ window.SITE_I18N = {
     "nav.install": "Install",
 
     "hero.eyebrow": "M-VAVE FM-1 · open firmware · AC7911",
-    "hero.title": "<span class=\"line\">Two firmwares.</span><br><span class=\"grad\">One tiny FM-1.</span>",
+    "hero.title": "<span class=\"line\">Two firmwares.</span><br><span class=\"grad\">For the tiny <span class=\"nowrap\">FM-1</span>.</span>",
     "hero.lead": "Sillage turns it into a generative ambient and cinematic machine. Redoutable turns it into a block-based live-coding studio, still a work in progress. Two open-source worlds, ready to flash on the FM-1 or try right now in your browser.",
     "hero.cta1": "Try the simulator",
     "hero.cta2": "Explore the firmwares",
@@ -218,7 +219,8 @@ window.SITE_I18N = {
     "sim.full": "Full screen",
     "sim.launch": "Launch the simulator",
     "sim.loading": "Loading the firmware in your browser…",
-    "sim.hint": "Keyboard: A…' plays C4–F5 · Z/X changes octave · Space starts PLAY · drag the knobs.",
+    "sim.hint": "Keyboard: A…' plays C4–F5 · Z/X = OCT−/OCT+ · Space = PLAY · 1–0 and R = buttons · arrows and , . = encoders.",
+    "sim.shift": "Hold SEL with the mouse (or one finger), then play the second control on the keyboard or with another finger.",
     "sim.note": "Recent Chrome, Edge or Firefox. Safari: no MIDI. Simulator UI in English. Emulator <a href=\"https://github.com/joakimeriksson/fm1-emu\" target=\"_blank\" rel=\"noopener\">fm1-emu</a> (MIT).",
     "sim.nativeLink": "Audio dropping out? Try the native version (Windows / Linux / macOS) ↓",
 
