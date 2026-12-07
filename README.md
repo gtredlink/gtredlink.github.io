@@ -27,13 +27,11 @@ maps `.wasm` correctly (GitHub Pages does).
 The intended home is the user site **`gtredlink.github.io`**:
 
 1. Create an empty public repository named `gtredlink.github.io` on GitHub.
-2. From this folder:
+2. This folder is already a git repository with one commit and an `origin`
+   remote pointing at `git@github.com:gtredlink/gtredlink.github.io.git`.
+   Push it:
    ```sh
-   git init
-   git add .
-   git commit -m "site: Sillage & Redoutable FM-1 landing page"
    git branch -M main
-   git remote add origin git@github.com:gtredlink/gtredlink.github.io.git
    git push -u origin main
    ```
 3. In the repository: **Settings → Pages → Build and deployment**.
