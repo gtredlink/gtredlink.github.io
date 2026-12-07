@@ -1076,8 +1076,9 @@ h4 { font-size: 1rem; }
 .sim-shift b { color: var(--gold); }
 
 /* the two simulator modes: native Sillage vs the real-ROM emulator */
-.sim-mode, .sim-real { flex-basis: 100%; margin: 0; font-family: var(--font-mono); font-size: 9.5px; line-height: 1.55; }
+.sim-mode, .sim-real, .sim-start { flex-basis: 100%; margin: 0; font-family: var(--font-mono); font-size: 9.5px; line-height: 1.55; }
 .sim-mode { color: var(--muted); }
 .sim-mode b { color: var(--ink); font-weight: 600; }
+.sim-start { color: var(--teal); }
 .sim-real a { color: var(--teal); text-decoration: none; }
 .sim-real a:hover { text-decoration: underline; text-underline-offset: 3px; }

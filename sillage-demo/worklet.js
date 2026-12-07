@@ -96,7 +96,7 @@ class Omni extends AudioWorkletProcessor {
     this.frames += n;
     out[0].set(new Float32Array(this.mem.buffer, this.ex.web_out_l(), n));
     if (out[1]) out[1].set(new Float32Array(this.mem.buffer, this.ex.web_out_r(), n));
-    if (currentTime - this.lastFrame >= 1 / 30) {
+    if (currentTime - this.lastFrame >= 1 / 20) {
       this.lastFrame = currentTime;
       this.publish();
     }

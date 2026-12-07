@@ -394,8 +394,10 @@ header nav { z-index: 6; }
   main { max-width: 1000px; margin: 0 auto; padding: 0 10px 12px; }
   .device { max-width: 960px; margin: 0 auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,.5)); }
   .bar { max-width: 960px; justify-content: center; margin: 10px auto 0; }
-  .bar .playhint, .bar .turn, .bar .keys-link { display: none !important; }
+  .bar .turn, .bar .keys-link { display: none !important; }
   .bar .state { background: rgba(255,255,255,.045); color: #c3d0da; }
+  .playhint { background: rgba(53,230,195,.12) !important; color: #d8e6ee !important; border: 1px solid rgba(53,230,195,.28); }
+  .playhint kbd { color: #35e6c3 !important; border-color: rgba(53,230,195,.4) !important; background: transparent !important; }
   .bar button { background: linear-gradient(135deg, #35e6c3, #63c7ff); color: #041411; }
   .start { background: rgba(4,10,16,.55); }
   .start button { background: linear-gradient(135deg, #35e6c3, #63c7ff); color: #041411; }
@@ -460,7 +462,7 @@ header nav { z-index: 6; }
 
 <div class="bar">
   <span class="state"><span id="status">Off</span> <span class="cpu" id="cpu"></span></span>
-  <span class="playhint" id="playhint" role="status" hidden>Press <kbd>PLAY</kbd> to start the drones</span>
+  <span class="playhint" id="playhint" role="status" hidden>Press <kbd>PLAY</kbd> (or <kbd>Space</kbd>) to start Sillage</span>
   <span class="turn">Turn your phone sideways for bigger keys</span>
   <a class="keys-link" href="#keys">Computer keys ↓</a>
   <button id="reset" type="button" aria-label="Factory reset" title="Factory reset: forget your sound and scenes, and start again from the factory settings">Reset</button>
@@ -876,7 +878,7 @@ async function switchOn() {
     // app's (iOS 17's audio session; other browsers have none and ignore it); and sound may only start in the
     // tap itself, so the context is resumed here, before anything is awaited
     if (navigator.audioSession) navigator.audioSession.type = "playback";
-    const ac = new AudioContext({ sampleRate: 44100, latencyHint: "interactive" });
+    const ac = new AudioContext({ sampleRate: 44100, latencyHint: "playback" });
     ac.resume();
     const [wasm] = await Promise.all([fetch("omni.wasm").then((r) => { if (!r.ok) throw new Error(`omni.wasm: ${r.status}`); return r.arrayBuffer(); }),
                                       ac.audioWorklet.addModule("worklet.js")]);
