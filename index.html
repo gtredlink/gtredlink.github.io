@@ -200,7 +200,7 @@
             <button class="shot" type="button" data-full="assets/img/redoutable/seq-song.png" data-caption="Redoutable · SEQ · Scenes &amp; Song"><img src="assets/img/redoutable/seq-song.png" width="240" height="240" alt="Redoutable, Song screen"></button>
           </div>
           <div class="fw-actions">
-            <a class="btn btn-primary btn-sm" href="sim/?fw=redoutable-0.2.0&latency=playback">
+            <a class="btn btn-primary btn-sm" href="sim/?fw=redoutable-0.2.0&latency=playback&v=3">
               <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5L5 3.5Z"/></svg>
               <span data-i18n="fw.try">Try it</span>
             </a>
@@ -257,7 +257,7 @@
 
         <div class="sim-foot">
           <p class="sim-mode" data-i18n-html="sim.mode"><b>Sillage</b> runs from its native WebAssembly build · <b>Redoutable</b> runs the real .fwsc in fm1-emu.</p>
-          <p class="sim-real"><a href="sim/?fw=sillage-2.0.0&latency=playback" data-i18n="sim.real">Test the real Sillage .fwsc in fm1-emu →</a></p>
+          <p class="sim-real"><a href="sim/?fw=sillage-2.0.0&latency=playback&v=3" data-i18n="sim.real">Test the real Sillage .fwsc in fm1-emu →</a></p>
           <p class="sim-native"><a href="#natif" data-i18n="sim.nativeLink">Audio dropping out? Try the native version (Windows / Linux / macOS) ↓</a></p>
         </div>
       </div>
@@ -422,7 +422,7 @@ cd fm1-emu-*-macos-arm64
       <div class="gallery-block reveal">
         <div class="gallery-head">
           <h3><span class="th-dot dot-cyan"></span>Redoutable</h3>
-          <a class="link-arrow" href="sim/?fw=redoutable-0.2.0&latency=playback"><span data-i18n="gallery.sim">Simulator</span> <span aria-hidden="true">↗</span></a>
+          <a class="link-arrow" href="sim/?fw=redoutable-0.2.0&latency=playback&v=3"><span data-i18n="gallery.sim">Simulator</span> <span aria-hidden="true">↗</span></a>
         </div>
         <div class="gallery">
           <button class="shot" type="button" data-full="assets/img/redoutable/main.png" data-caption="Redoutable · HOME · Live Code"><img src="assets/img/redoutable/main.png" width="240" height="240" alt="Redoutable, live code"><span>Live Code</span></button>
@@ -485,38 +485,7 @@ cd fm1-emu-*-macos-arm64
     </div>
   </section>
 
-  <section class="section" id="commun">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow" data-i18n="shared.eyebrow">Under the hood</p>
-        <h2 data-i18n-html="shared.title">Built to last,<br><span class="grad">not to lock you in.</span></h2>
-        <p class="lead" data-i18n="shared.lead">No account, no cloud, no opaque firmware. Code, manuals, tools, and a tiny synth that makes a lot of noise.</p>
-      </div>
 
-      <div class="values">
-        <article class="value reveal">
-          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13 4l-2 16"/></svg></span>
-          <h3 data-i18n="shared.v1.title">100% open source</h3>
-          <p data-i18n="shared.v1.text">GPL-3.0-only. Code, manuals and build tools are on GitHub, with full credits and third-party licences.</p>
-        </article>
-        <article class="value reveal">
-          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 17a4 4 0 0 1 .6-7.95A6 6 0 0 1 16.5 7.5 4.5 4.5 0 0 1 19 16.5H7"/><path d="m9 14 3 3 3-3"/></svg></span>
-          <h3 data-i18n="shared.v2.title">Nothing to install to try</h3>
-          <p data-i18n="shared.v2.text">The simulator runs locally in your browser, in WebAssembly. No driver, no account, no upload of your saves.</p>
-        </article>
-        <article class="value reveal">
-          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span>
-          <h3 data-i18n="shared.v3.title">An acknowledged lineage</h3>
-          <p data-i18n="shared.v3.text">Felucca, Niagara Drift, fm1-emu, Mutable Instruments (Plaits, Rings): full credits in LICENSING.md.</p>
-        </article>
-        <article class="value reveal">
-          <span class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg></span>
-          <h3 data-i18n="shared.v4.title">Tested on a real FM-1</h3>
-          <p data-i18n="shared.v4.text">AI-assisted development, tested on a real FM-1 and tuned by ear.</p>
-        </article>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="footer">
