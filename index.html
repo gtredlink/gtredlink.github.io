@@ -257,7 +257,6 @@
 
         <div class="sim-foot">
           <p class="sim-mode" data-i18n-html="sim.mode"><b>Sillage</b> and <b>Redoutable</b> both run from their native WebAssembly build.</p>
-          <p class="sim-native"><a href="#natif" data-i18n="sim.nativeLink">Audio dropping out? Try the native version (Windows / Linux / macOS) ↓</a></p>
         </div>
       </div>
 
@@ -304,62 +303,6 @@
     </div>
   </section>
 
-
-  <section class="section" id="natif">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow" data-i18n="native.eyebrow">Outside the browser</p>
-        <h2 data-i18n-html="native.title">The native<br><span class="grad">simulator.</span></h2>
-        <p class="lead" data-i18n="native.lead">If the browser can't keep up, fm1-live runs the same emulator natively, at the real 240 MHz, with audio and MIDI. Windows, Linux and Apple Silicon macOS.</p>
-      </div>
-
-      <div class="native-download reveal">
-        <div>
-          <h3 data-i18n="native.download">Download fm1-live</h3>
-          <p data-i18n="native.downloadNote">Pick the archive for your OS from the latest fm1-emu release. It is the native player from fm1-emu (MIT), separate from the firmwares.</p>
-        </div>
-        <a class="btn btn-primary" href="https://github.com/joakimeriksson/fm1-emu/releases/latest" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10"/></svg>
-          <span data-i18n="native.downloadBtn">Latest release</span>
-        </a>
-      </div>
-
-      <div class="native-grid">
-        <article class="native-card reveal">
-          <div class="native-head"><span class="os-badge">Windows</span><span class="native-arch">x86_64</span></div>
-          <p class="native-desc" data-i18n-html="native.win.desc">Download the <code>windows-x86_64.zip</code> asset, extract it, then open PowerShell in the folder:</p>
-          <pre><code>Expand-Archive .\fm1-emu-0.5.1-windows-x86_64.zip -DestinationPath .
-cd .\fm1-emu-0.5.1-windows-x86_64
-.\fm1-live.exe --fwsc .\sillage-2.0.0.fwsc</code></pre>
-          <p class="native-note" data-i18n="native.win.note">If SmartScreen blocks it: More info → Run anyway.</p>
-        </article>
-
-        <article class="native-card reveal">
-          <div class="native-head"><span class="os-badge">Linux</span><span class="native-arch">x86_64 / ARM64</span></div>
-          <p class="native-desc" data-i18n-html="native.linux.desc">Download the <code>linux-x86_64.tar.gz</code> (or <code>linux-arm64</code>) asset, extract it, then:</p>
-          <pre><code>tar xzf fm1-emu-*-linux-x86_64.tar.gz
-cd fm1-emu-*-linux-x86_64
-./fm1-live --fwsc ./sillage-2.0.0.fwsc</code></pre>
-          <p class="native-note" data-i18n-html="native.linux.note">If permission is denied: <code>chmod +x fm1-live</code>.</p>
-        </article>
-
-        <article class="native-card reveal">
-          <div class="native-head"><span class="os-badge">macOS</span><span class="native-arch">Apple Silicon</span></div>
-          <p class="native-desc" data-i18n-html="native.mac.desc">Download the <code>macos-arm64.tar.gz</code> asset, extract it, then:</p>
-          <pre><code>tar xzf fm1-emu-*-macos-arm64.tar.gz
-cd fm1-emu-*-macos-arm64
-./fm1-live --fwsc ./sillage-2.0.0.fwsc</code></pre>
-          <p class="native-note" data-i18n="native.mac.note">If macOS blocks it: right-click the binary → Open, or System Settings → Privacy &amp; Security.</p>
-        </article>
-      </div>
-
-      <div class="native-foot reveal">
-        <p data-i18n-html="native.roms">The ROMs are the same files as the browser simulator: download <a href="downloads/sillage-2.0.0.fwsc">sillage-2.0.0.fwsc</a> or <a href="downloads/redoutable-0.2.0.fwsc">redoutable-0.2.0.fwsc</a>, then pass the path to <code>--fwsc</code>. Put the file next to the binary or give its full path.</p>
-        <p data-i18n-html="native.intel">Intel Macs have no prebuilt native binary: build <code>fm1-live</code> from source with Cargo, or keep the browser simulator.</p>
-        <p><a href="https://github.com/joakimeriksson/fm1-emu#on-your-computer" target="_blank" rel="noopener" data-i18n="native.source">Build from source / documentation ↗</a></p>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="comparer">
     <div class="wrap">

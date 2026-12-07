@@ -10,9 +10,6 @@ hardware.
   Work in progress, inspired by Strudel, Sonic Pi, Loopmaster and FoxDot.  
   <https://github.com/gtredlink/redoutable>
 
-The page also has desktop-player instructions for Windows, Linux and Apple
-Silicon macOS, for playing the real `.fwsc` on a computer.
-
 The page is plain HTML, CSS and JavaScript. No build step, no dependencies, no
 tracking.
 
@@ -141,8 +138,6 @@ A manual toggle overrides that and is stored in `localStorage` under
 
 - **Sillage** and **Redoutable**: © 2026 gtredlink, **GPL-3.0-only**.
   Source and licensing notes are in each repository.
-- **fm1-emu**: © 2026 Joakim Eriksson, **MIT**. Used only for the optional
-  desktop player linked from the page, not for the browser demos.
 - **Sillage native demo**: Sillage © 2026 gtredlink, **GPL-3.0-only**; its
   host panel and simulator are from **Niagara Drift** by Evan Yerburgh,
   **GPL-3.0-only**, built with **Emscripten**. The `sillage-demo/` page is a
