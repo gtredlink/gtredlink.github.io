@@ -144,6 +144,7 @@ window.SITE_I18N = {
     "footer.compare": "Comparer",
     "footer.res": "Ressources",
     "footer.license": "Licence",
+    "footer.support": "Soutenir",
     "footer.disclaimer": "M-VAVE et FM-1 sont des marques de leurs propriétaires. Projet communautaire non affilié, non endorsé."
   },
 
@@ -287,6 +288,7 @@ window.SITE_I18N = {
     "footer.compare": "Compare",
     "footer.res": "Resources",
     "footer.license": "License",
+    "footer.support": "Support",
     "footer.disclaimer": "M-VAVE and FM-1 are trademarks of their respective owners. Independent community project, not affiliated or endorsed."
   }
 };
