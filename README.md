@@ -64,7 +64,7 @@ in `index.html` assume the user site. Update those if you use another URL.
 │   └── img/{sillage,redoutable}/
 ├── downloads/                 # .fwsc builds + SHA256SUMS
 ├── sillage-demo/              # native Sillage 2.0.0 host build (GPL-3.0)
-├── redoutable-demo/           # native Redoutable 0.2.0 host build (GPL-3.0)
+├── redoutable-demo/           # native Redoutable 0.3.0 host build (GPL-3.0)
 ├── og.png                     # social preview (1200×630)
 ├── favicon.svg
 ├── .nojekyll                  # serve files as-is
@@ -119,7 +119,7 @@ cd ~/Documents/redoutable
 ```
 
 Copy `build/emu/red.wasm` and `build/emu/worklet.js` into `redoutable-demo/`
-under versioned names (`red-0.2.0.wasm`, `worklet-0.2.0.js`, referenced by the
+under versioned names (`red-0.3.0.wasm`, `worklet-0.3.0.js`, referenced by the
 page), and copy `web/emu/index.html` to `redoutable-demo/index.html`.
 
 ## Editing the copy
