@@ -200,17 +200,30 @@ button { color: inherit; }
   transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
 .lang-btn:hover { color: var(--ink); border-color: var(--teal); background: rgba(53, 230, 195, 0.06); }
+.kofi-note {
+  margin-right: 2px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 .kofi-top {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px;
-  border: 1px solid var(--line-strong);
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 36px; padding: 0 12px 0 10px;
+  border: 1px solid rgba(114, 164, 242, 0.35);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(114, 164, 242, 0.08);
+  color: var(--ink);
+  font-size: 12px; font-weight: 600;
   text-decoration: none;
   transition: border-color 0.2s, background 0.2s, transform 0.2s;
 }
-.kofi-top img { width: 16px; height: 16px; display: block; }
-.kofi-top:hover { border-color: #72a4f2; background: rgba(114, 164, 242, 0.14); transform: translateY(-1px); }
+.kofi-top img { width: 15px; height: 15px; display: block; flex: none; }
+.kofi-top .kofi-arrow { color: var(--faint); font-size: 11px; line-height: 1; }
+.kofi-top:hover { border-color: #72a4f2; background: rgba(114, 164, 242, 0.16); transform: translateY(-1px); }
+@media (max-width: 1180px) { .kofi-note { display: none; } }
 .gh-btn {
   display: inline-flex; align-items: center; gap: 8px;
   height: 36px; padding: 0 14px 0 11px;

@@ -17,6 +17,7 @@ window.SITE_I18N = {
     "nav.sim": "Simulateur",
     "nav.compare": "Comparer",
     "nav.install": "Installer",
+    "nav.support": "Pour soutenir mon travail",
 
     "hero.eyebrow": "M-VAVE FM-1 · firmware libre · AC7911",
     "hero.title": "<span class=\"line\">Deux firmwares.</span><br><span class=\"grad\">Pour le petit <span class=\"nowrap\">FM-1</span>.</span>",
@@ -161,6 +162,7 @@ window.SITE_I18N = {
     "nav.sim": "Simulator",
     "nav.compare": "Compare",
     "nav.install": "Install",
+    "nav.support": "To support my work",
 
     "hero.eyebrow": "M-VAVE FM-1 · open firmware · AC7911",
     "hero.title": "<span class=\"line\">Two firmwares.</span><br><span class=\"grad\">For the tiny <span class=\"nowrap\">FM-1</span>.</span>",
