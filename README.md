@@ -1,11 +1,11 @@
 # gtredlink.github.io
 
-Landing page for **Sillage** and **Redoutable**, two custom firmwares for the
+Landing page for **Sillon** and **Redoutable**, two custom firmwares for the
 **M-VAVE FM-1**, with native WebAssembly demos so visitors can try both without
 hardware.
 
-- **Sillage**: generative ambient / lo-fi / cinematic firmware.  
-  <https://github.com/gtredlink/sillage>
+- **Sillon**: generative ambient / lo-fi / cinematic firmware.  
+  <https://github.com/gtredlink/sillon>
 - **Redoutable**: block-based live-coding firmware, 8 tracks, 64 voices.
   Work in progress, inspired by Strudel, Sonic Pi, Loopmaster and FoxDot.  
   <https://github.com/gtredlink/redoutable>
@@ -15,7 +15,7 @@ tracking.
 
 The landing page's simulator card opens the full-screen player in a new tab.
 Both firmwares run from a native WebAssembly host build, with no CPU
-emulation: **Sillage** in `sillage-demo/`, built from Sillage's `web/emu`, and
+emulation: **Sillon** in `sillon-demo/`, built from Sillon's `web/emu`, and
 **Redoutable** in `redoutable-demo/`, built from Redoutable's `host/` and
 `web/emu`. Each demo has a phone-sized touch surface and a how-to-play section
 below the controls. The `.fwsc` downloads stay available on both firmware
@@ -61,10 +61,10 @@ in `index.html` assume the user site. Update those if you use another URL.
 │   ├── js/i18n.js             # FR/EN copy
 │   ├── js/app.js              # language, gallery, simulator
 │   ├── fonts/                 # Barlow Semi Condensed (SIL OFL 1.1)
-│   └── img/{sillage,redoutable}/
+│   └── img/{sillon,redoutable}/
 ├── downloads/                 # .fwsc builds + SHA256SUMS
-├── sillage-demo/              # native Sillage 2.0.0 host build (GPL-3.0)
-├── redoutable-demo/           # native Redoutable 0.4.0 host build (GPL-3.0)
+├── sillon-demo/              # native Sillon 2.0.1 host build (GPL-3.0)
+├── redoutable-demo/           # native Redoutable 0.4.1 host build (GPL-3.0)
 ├── og.png                     # social preview (1200×630)
 ├── favicon.svg
 ├── .nojekyll                  # serve files as-is
@@ -78,7 +78,7 @@ When a new build is ready:
 1. Copy the new `.fwsc` to `downloads/`, keeping a versioned filename, for
    example:
    ```sh
-   cp ~/Documents/sillage/build/sillage-2.1.0.fwsc downloads/
+   cp ~/Documents/sillon/build/sillon-2.0.1.fwsc downloads/
    ```
 2. Update the version badges/links in `index.html`, and rebuild the matching
    native demo (below).
@@ -90,21 +90,21 @@ When a new build is ready:
    `assets/img/<firmware>/`, and the social image if the branding changed.
 5. Commit and push.
 
-## Rebuilding the Sillage native demo
+## Rebuilding the Sillon native demo
 
-The Sillage tab uses the Emscripten host build, not the `.fwsc` emulator:
+The Sillon tab uses the Emscripten host build, not the `.fwsc` emulator:
 
 ```sh
 source ~/emsdk/emsdk_env.sh
-cd ~/Documents/sillage
-OM_VERSION=2.0.0 sh web/emu/build.sh
+cd ~/Documents/sillon
+OM_VERSION=2.0.1 sh web/emu/build.sh
 ```
 
-Copy `build/emu/omni.wasm` and `build/emu/worklet.js` into `sillage-demo/` under
-versioned names (`omni-2.0.0.wasm`, `worklet-2.0.0.js`, referenced by the page). When refreshing `sillage-demo/index.html`, keep the compact
+Copy `build/emu/omni.wasm` and `build/emu/worklet.js` into `sillon-demo/` under
+versioned names (`omni-2.0.1.wasm`, `worklet-2.0.1.js`, referenced by the page). When refreshing `sillon-demo/index.html`, keep the compact
 gtredlink wrapper (the extra `<style>`, the native header and the removed
 marketing guide/footer). Copying the raw page would bring back the Niagara
-Drift landing page. The page is GPL-3.0 (Sillage and Niagara Drift).
+Drift landing page. The page is GPL-3.0 (Sillon and Niagara Drift).
 
 ## Rebuilding the Redoutable native demo
 
@@ -136,11 +136,11 @@ A manual toggle overrides that and is stored in `localStorage` under
 
 ## Credits and licences
 
-- **Sillage** and **Redoutable**: © 2026 gtredlink, **GPL-3.0-only**.
+- **Sillon** and **Redoutable**: © 2026 gtredlink, **GPL-3.0-only**.
   Source and licensing notes are in each repository.
-- **Sillage native demo**: Sillage © 2026 gtredlink, **GPL-3.0-only**; its
+- **Sillon native demo**: Sillon © 2026 gtredlink, **GPL-3.0-only**; its
   host panel and simulator are from **Niagara Drift** by Evan Yerburgh,
-  **GPL-3.0-only**, built with **Emscripten**. The `sillage-demo/` page is a
+  **GPL-3.0-only**, built with **Emscripten**. The `sillon-demo/` page is a
   compact wrapper around that build.
 - **Redoutable native demo**: Redoutable © 2026 gtredlink, **GPL-3.0-only**,
   built with **Emscripten**.

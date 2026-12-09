@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sillage · native demo</title>
-<meta name="description" content="Sillage for the M-VAVE FM-1, running from its native WebAssembly host build. A fast browser demo; download the real .fwsc separately.">
+<title>Sillon · native demo</title>
+<meta name="description" content="Sillon for the M-VAVE FM-1, running from its native WebAssembly host build. A fast browser demo; download the real .fwsc separately.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sillage · native demo">
-<meta property="og:description" content="Sillage for the M-VAVE FM-1, running from its native WebAssembly host build. A fast browser demo; the real .fwsc is available on gtredlink.github.io.">
-<meta property="og:url" content="https://gtredlink.github.io/sillage-demo/">
+<meta property="og:title" content="Sillon · native demo">
+<meta property="og:description" content="Sillon for the M-VAVE FM-1, running from its native WebAssembly host build. A fast browser demo; the real .fwsc is available on gtredlink.github.io.">
+<meta property="og:url" content="https://gtredlink.github.io/sillon-demo/">
 <meta property="og:image" content="https://gtredlink.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sillage native demo: the FM-1 panel and its screen">
+<meta property="og:image:alt" content="Sillon native demo: the FM-1 panel and its screen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -388,7 +388,7 @@ header nav { z-index: 6; }
   if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("embed");
 </script>
 <style>
-  /* gtredlink: the native Sillage demo, not the Niagara Drift landing page */
+  /* gtredlink: the native Sillon demo, not the Niagara Drift landing page */
   html, body { background: #070b11 !important; color: #eef5f7; }
   .bands, .grain, header, footer, .vcap { display: none !important; }
   main { max-width: 1000px; margin: 0 auto; padding: 0 10px 12px; }
@@ -503,7 +503,7 @@ header nav { z-index: 6; }
 </head>
 <body>
 <div class="native-head">
-  <span class="native-badge">SILLAGE · NATIVE DEMO</span>
+  <span class="native-badge">SILLON · NATIVE DEMO</span>
   <span class="native-sub">Host build in WebAssembly. The FM-1 screen shows the active page.</span>
   <a href="../">← gtredlink.github.io</a>
   <div class="native-help"><b>Keys:</b> QWERTYUI / ASDFGHJK white · 1–0/- black · Z/X octave · Space PLAY · C SEL · V EDIT · Enter SAVE · Esc HOME · arrows knobs. Click/touch any control; Shift-click or right-click latches a button.</div>
@@ -539,7 +539,7 @@ header nav { z-index: 6; }
 
 <div class="bar">
   <span class="state"><span id="status">Off</span> <span class="cpu" id="cpu"></span></span>
-  <span class="playhint" id="playhint" role="status" hidden>Press <kbd>PLAY</kbd> (or <kbd>Space</kbd>) to start Sillage</span>
+  <span class="playhint" id="playhint" role="status" hidden>Press <kbd>PLAY</kbd> (or <kbd>Space</kbd>) to start Sillon</span>
   <span class="turn">Turn your phone sideways for bigger keys</span>
   <a class="keys-link" href="#keys">Computer keys ↓</a>
   <button id="reset" type="button" aria-label="Factory reset" title="Factory reset: forget your sound and scenes, and start again from the factory settings">Reset</button>
@@ -553,7 +553,7 @@ header nav { z-index: 6; }
   <div class="touch-section"><h3>Knobs</h3><div class="touch-knobs" id="touchKnobs"></div></div>
 </section>
 
-<p class="native-credit">Sillage host build (GPL-3.0) · host panel from <a href="https://github.com/evanyerburgh/niagara-drift" target="_blank" rel="noopener">Niagara Drift</a> by Evan Yerburgh · <a href="https://github.com/gtredlink/sillage" target="_blank" rel="noopener">source</a></p>
+<p class="native-credit">Sillon host build (GPL-3.0) · host panel from <a href="https://github.com/evanyerburgh/niagara-drift" target="_blank" rel="noopener">Niagara Drift</a> by Evan Yerburgh · <a href="https://github.com/gtredlink/sillon" target="_blank" rel="noopener">source</a></p>
 
 <section class="native-guide">
   <h2>How to play</h2>
@@ -574,7 +574,7 @@ header nav { z-index: 6; }
       <h3>Mouse and touch</h3>
       <p>Click or touch any key, button or knob. Drag a knob up or down. <b>Shift-click or right-click</b> a button to latch it (for example SEL), then click another control.</p>
       <p>On a phone, the large touch surface replaces the panel. Tap <b>SEL</b> to latch it, then tap another control; every key and button is touch-sized.</p>
-      <p>Press <b>Switch on</b>, then <b>PLAY</b> (or <b>Space</b>). Sillage boots stopped, so nothing sounds until PLAY.</p>
+      <p>Press <b>Switch on</b>, then <b>PLAY</b> (or <b>Space</b>). Sillon boots stopped, so nothing sounds until PLAY.</p>
     </div>
   </div>
 </section>
@@ -1109,8 +1109,8 @@ async function switchOn() {
     if (navigator.audioSession) navigator.audioSession.type = "playback";
     const ac = new AudioContext({ sampleRate: 44100, latencyHint: "playback" });
     ac.resume();
-    const [wasm] = await Promise.all([fetch("omni-2.0.0.wasm").then((r) => { if (!r.ok) throw new Error(`omni-2.0.0.wasm: ${r.status}`); return r.arrayBuffer(); }),
-                                      ac.audioWorklet.addModule("worklet-2.0.0.js")]);
+    const [wasm] = await Promise.all([fetch("omni-2.0.1.wasm").then((r) => { if (!r.ok) throw new Error(`omni-2.0.1.wasm: ${r.status}`); return r.arrayBuffer(); }),
+                                      ac.audioWorklet.addModule("worklet-2.0.1.js")]);
     node = new AudioWorkletNode(ac, "omni", { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
     node.connect(ac.destination);
     const ready = new Promise((res) => {
@@ -1122,7 +1122,7 @@ async function switchOn() {
           drawLights(m.buttons, m.keys, m.levels, m.keyLevels);
           drawLayer(m.lfo);
           window.omniLast = m;
-          if (m.load !== undefined) cpu.textContent = `Sillage uses ${m.load}% of this computer's time`;
+          if (m.load !== undefined) cpu.textContent = `Sillon uses ${m.load}% of this computer's time`;
           if (m.store) saveStore(m.store);
         }
       };

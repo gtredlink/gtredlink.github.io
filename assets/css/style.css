@@ -1,6 +1,6 @@
 /* ==========================================================================
    gtredlink · FM-1 Lab
-   A small, self-contained landing page for Sillage and Redoutable.
+   A small, self-contained landing page for Sillon and Redoutable.
    ========================================================================== */
 
 @font-face {
@@ -367,8 +367,8 @@ h4 { font-size: 1rem; }
   pointer-events: none;
 }
 .screen-card:hover { z-index: 3; border-color: rgba(53, 230, 195, 0.38); box-shadow: 0 36px 90px rgba(0, 0, 0, 0.62), 0 0 50px rgba(53, 230, 195, 0.08); }
-.sc-sillage { top: 3%; left: 0; transform: rotate(-6.5deg); }
-.sc-sillage:hover { transform: rotate(-1deg) translateY(-8px); }
+.sc-sillon { top: 3%; left: 0; transform: rotate(-6.5deg); }
+.sc-sillon:hover { transform: rotate(-1deg) translateY(-8px); }
 .sc-redoutable { right: 0; bottom: 2%; transform: rotate(5.5deg); }
 .sc-redoutable:hover { transform: rotate(1deg) translateY(-8px); }
 .screen-bar {
@@ -442,8 +442,8 @@ h4 { font-size: 1rem; }
   filter: blur(60px);
   pointer-events: none;
 }
-.fw-sillage::before { background: linear-gradient(90deg, var(--gold), rgba(242, 180, 90, 0)); }
-.fw-sillage::after { background: rgba(242, 180, 90, 0.1); }
+.fw-sillon::before { background: linear-gradient(90deg, var(--gold), rgba(242, 180, 90, 0)); }
+.fw-sillon::after { background: rgba(242, 180, 90, 0.1); }
 .fw-redoutable::before { background: linear-gradient(90deg, var(--cyan), rgba(99, 199, 255, 0)); }
 .fw-redoutable::after { background: rgba(99, 199, 255, 0.1); }
 .fw-card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 26px 70px rgba(0, 0, 0, 0.35); }
@@ -462,7 +462,7 @@ h4 { font-size: 1rem; }
   font-family: var(--font-mono);
   font-size: 9px; letter-spacing: 0.13em; text-transform: uppercase;
 }
-.fw-sillage .fw-tagline { color: var(--gold); }
+.fw-sillon .fw-tagline { color: var(--gold); }
 .fw-redoutable .fw-tagline { color: var(--cyan); }
 .pill {
   flex: none;
@@ -484,7 +484,7 @@ h4 { font-size: 1rem; }
   width: 7px; height: 7px;
   border-radius: 50%;
 }
-.fw-sillage .fw-list li::before { background: var(--gold); box-shadow: 0 0 10px rgba(242, 180, 90, 0.5); }
+.fw-sillon .fw-list li::before { background: var(--gold); box-shadow: 0 0 10px rgba(242, 180, 90, 0.5); }
 .fw-redoutable .fw-list li::before { background: var(--cyan); box-shadow: 0 0 10px rgba(99, 199, 255, 0.5); }
 
 .mini-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 24px 0 0; }
@@ -705,10 +705,10 @@ h4 { font-size: 1rem; }
   font-size: 1.15rem; font-weight: 700;
 }
 .compare thead th:first-child { width: 18%; }
-.th-sillage { color: var(--gold); }
+.th-sillon { color: var(--gold); }
 .th-red { color: var(--cyan); }
 .th-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
-.th-sillage .th-dot { background: var(--gold); box-shadow: 0 0 10px rgba(242, 180, 90, 0.6); }
+.th-sillon .th-dot { background: var(--gold); box-shadow: 0 0 10px rgba(242, 180, 90, 0.6); }
 .th-red .th-dot { background: var(--cyan); box-shadow: 0 0 10px rgba(99, 199, 255, 0.6); }
 .th-ver { margin-left: 6px; font-family: var(--font-mono); font-size: 9px; font-weight: 400; color: var(--faint); }
 .compare tbody th {
@@ -887,7 +887,7 @@ h4 { font-size: 1rem; }
   h1 { font-size: clamp(2.8rem, 12vw, 4rem); }
   .hero-visual { min-height: 420px; }
   .screen-card { width: min(300px, 72%); }
-  .sc-sillage { top: 0; left: 0; }
+  .sc-sillon { top: 0; left: 0; }
   .sc-redoutable { right: 0; bottom: 0; }
   .chip-a { top: 0; right: 0; }
   .chip-b { bottom: 0; left: 0; }
@@ -899,7 +899,7 @@ h4 { font-size: 1rem; }
   .sim-poster { height: clamp(360px, 78vw, 480px); }
   .sim-poster img { width: min(72%, 340px); }
   #simFrame { height: 480px; }
-  #simStage[data-fw="sillage"] #simFrame { height: 820px; }
+  #simStage[data-fw="sillon"] #simFrame { height: 820px; }
   .sim-foot { display: block; }
   .sim-credit { margin-top: 8px; }
   .values { grid-template-columns: 1fr; }
@@ -938,7 +938,7 @@ h4 { font-size: 1rem; }
   .sim-poster img { width: min(80%, 280px); }
   .sim-launch { padding: 11px 16px 11px 11px; font-size: 12.5px; }
   #simFrame { height: 480px; }
-  #simStage[data-fw="sillage"] #simFrame { height: 820px; }
+  #simStage[data-fw="sillon"] #simFrame { height: 820px; }
   .sim-hint { font-size: 8.5px; }
 }
 
@@ -1008,7 +1008,7 @@ h4 { font-size: 1rem; }
 }
 .sim-shift b { color: var(--gold); }
 
-/* the two simulator modes: native Sillage vs the real-ROM emulator */
+/* the two simulator modes: native Sillon vs the real-ROM emulator */
 .sim-mode, .sim-real, .sim-start { flex-basis: 100%; margin: 0; font-family: var(--font-mono); font-size: 9.5px; line-height: 1.55; }
 .sim-mode { color: var(--muted); }
 .sim-mode b { color: var(--ink); font-weight: 600; }
@@ -1054,5 +1054,5 @@ h4 { font-size: 1rem; }
 }
 
 @media (pointer: coarse) {
-  #simStage[data-fw="sillage"] #simFrame { height: 820px; }
+  #simStage[data-fw="sillon"] #simFrame { height: 820px; }
 }

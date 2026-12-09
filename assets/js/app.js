@@ -131,20 +131,20 @@
   var launchLink = document.getElementById("simLaunch");
   var fullLink = document.getElementById("simFull");
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".sim-tab"));
-  var currentFw = "sillage";
+  var currentFw = "sillon";
 
   function firmwareLabel(fw) {
-    return fw === "redoutable" ? "Redoutable" : "Sillage";
+    return fw === "redoutable" ? "Redoutable" : "Sillon";
   }
 
   function fullSimUrl(fw) {
     return fw === "redoutable"
       ? "redoutable-demo/"
-      : "sillage-demo/";
+      : "sillon-demo/";
   }
 
   function setFirmware(fw) {
-    currentFw = fw === "redoutable" ? "redoutable" : "sillage";
+    currentFw = fw === "redoutable" ? "redoutable" : "sillon";
     tabs.forEach(function (tab) {
       var on = tab.getAttribute("data-fw") === currentFw;
       tab.classList.toggle("is-active", on);
@@ -167,7 +167,7 @@
     });
   });
 
-  setFirmware("sillage");
+  setFirmware("sillon");
 
   /* ---------------------------------------------------------------- year */
   var year = document.getElementById("year");
