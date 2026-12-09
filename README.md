@@ -64,7 +64,7 @@ in `index.html` assume the user site. Update those if you use another URL.
 │   └── img/{sillon,redoutable}/
 ├── downloads/                 # .fwsc builds + SHA256SUMS
 ├── sillon-demo/              # native Sillon 2.0.1 host build (GPL-3.0)
-├── redoutable-demo/           # native Redoutable 0.4.1 host build (GPL-3.0)
+├── redoutable-demo/           # native Redoutable 0.4.2 host build (GPL-3.0)
 ├── og.png                     # social preview (1200×630)
 ├── favicon.svg
 ├── .nojekyll                  # serve files as-is
