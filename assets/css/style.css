@@ -789,8 +789,16 @@ h4 { font-size: 1rem; }
 }
 .footer-col a { display: block; margin: 8px 0; color: var(--muted); font-size: 12px; text-decoration: none; transition: color 0.2s; }
 .footer-col a:hover { color: var(--ink); }
-.footer-col a.kofi-link { display: inline-flex; align-items: center; gap: 7px; }
-.footer-col a.kofi-link img { width: 15px; height: 15px; display: block; flex: none; }
+.footer-col a.kofi-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 10px; padding: 8px 11px;
+  border: 1px solid rgba(114, 164, 242, 0.35);
+  border-radius: 9px;
+  color: var(--ink);
+  background: rgba(114, 164, 242, 0.08);
+}
+.footer-col a.kofi-link:hover { border-color: #72a4f2; background: rgba(114, 164, 242, 0.16); }
+.footer-col a.kofi-link img { width: 16px; height: 16px; display: block; flex: none; }
 .footer-bottom {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px;
   margin-top: 44px; padding-top: 20px;
