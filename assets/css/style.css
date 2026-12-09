@@ -200,6 +200,17 @@ button { color: inherit; }
   transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
 .lang-btn:hover { color: var(--ink); border-color: var(--teal); background: rgba(53, 230, 195, 0.06); }
+.kofi-top {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.kofi-top img { width: 16px; height: 16px; display: block; }
+.kofi-top:hover { border-color: #72a4f2; background: rgba(114, 164, 242, 0.14); transform: translateY(-1px); }
 .gh-btn {
   display: inline-flex; align-items: center; gap: 8px;
   height: 36px; padding: 0 14px 0 11px;
