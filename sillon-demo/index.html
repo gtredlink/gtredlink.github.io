@@ -1109,8 +1109,8 @@ async function switchOn() {
     if (navigator.audioSession) navigator.audioSession.type = "playback";
     const ac = new AudioContext({ sampleRate: 44100, latencyHint: "playback" });
     ac.resume();
-    const [wasm] = await Promise.all([fetch("omni-2.0.3.wasm").then((r) => { if (!r.ok) throw new Error(`omni-2.0.3.wasm: ${r.status}`); return r.arrayBuffer(); }),
-                                      ac.audioWorklet.addModule("worklet-2.0.3.js")]);
+    const [wasm] = await Promise.all([fetch("omni-2.0.4.wasm").then((r) => { if (!r.ok) throw new Error(`omni-2.0.4.wasm: ${r.status}`); return r.arrayBuffer(); }),
+                                      ac.audioWorklet.addModule("worklet-2.0.4.js")]);
     node = new AudioWorkletNode(ac, "omni", { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
     node.connect(ac.destination);
     const ready = new Promise((res) => {
