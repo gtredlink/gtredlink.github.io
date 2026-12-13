@@ -119,7 +119,7 @@ cd ~/Documents/redoutable
 ```
 
 Copy `build/emu/red.wasm` and `build/emu/worklet.js` into `redoutable-demo/`
-under versioned names (`red-0.4.0.wasm`, `worklet-0.4.0.js`, referenced by the
+under versioned names (`red-0.4.2.wasm`, `worklet-0.4.2.js`, referenced by the
 page), and copy `web/emu/index.html` to `redoutable-demo/index.html`.
 
 ## Editing the copy
