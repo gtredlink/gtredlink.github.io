@@ -17,6 +17,7 @@ window.SITE_I18N = {
     "nav.sim": "Simulateur",
     "nav.compare": "Comparer",
     "nav.install": "Installer",
+    "nav.b3d": "B3D",
     "nav.support": "Pour soutenir mon travail",
 
     "hero.eyebrow": "M-VAVE FM-1 · firmware libre · AC7911",
@@ -138,6 +139,19 @@ window.SITE_I18N = {
     "install.sums": "Empreintes SHA-256",
     "install.hub": "FM-1 Firmware Hub",
 
+    "b3d.eyebrow": "Projet WebGL · Three.js · TypeScript",
+    "b3d.title": "B3D,<br><span class=\"grad\">la route dans le navigateur.</span>",
+    "b3d.lead": "Un autre terrain de jeu, loin du FM-1 : de la moto et de la voiture en 3D directement dans le navigateur, sur une grande île ouverte à parcourir librement.",
+    "b3d.tagline": "Motos & voitures · Monde ouvert · WebGL",
+    "b3d.badge": "Jouable en ligne",
+    "b3d.desc": "Prenez un guidon ou un volant et roulez sur la Grande Île d'Azur : ville côtière, circuit, autoroute sur viaduc, col de montagne en lacets, canyon et pistes de terre. Livrez des colis pour gagner des crédits, passez au garage préparer vos véhicules, ou allez simplement rouler sur la piste d'essai.",
+    "b3d.f1": "19 véhicules : 10 motos (du mono 125 au V-twin 1200) et 9 voitures, chacun avec son comportement.",
+    "b3d.f2": "Physique dédiée, adhérence selon le revêtement et dégâts progressifs en cas de choc.",
+    "b3d.f3": "Synthèse moteur Web Audio en temps réel, carburant, stations, garages et livraisons.",
+    "b3d.f4": "Jouable au clavier, à la manette ou sur mobile (tactile et accéléromètre).",
+    "b3d.play": "Jouer à B3D",
+    "b3d.caption": "Col des Cimes",
+
 
     "footer.tagline": "Deux firmwares pour le FM-1 de M-VAVE, un simulateur, et beaucoup de bruit organisé.",
     "footer.fw": "Firmwares",
@@ -162,6 +176,7 @@ window.SITE_I18N = {
     "nav.sim": "Simulator",
     "nav.compare": "Compare",
     "nav.install": "Install",
+    "nav.b3d": "B3D",
     "nav.support": "To support my work",
 
     "hero.eyebrow": "M-VAVE FM-1 · open firmware · AC7911",
@@ -282,6 +297,19 @@ window.SITE_I18N = {
     "install.manualR": "Redoutable manual (FR)",
     "install.sums": "SHA-256 checksums",
     "install.hub": "FM-1 Firmware Hub",
+
+    "b3d.eyebrow": "WebGL project · Three.js · TypeScript",
+    "b3d.title": "B3D,<br><span class=\"grad\">the road in your browser.</span>",
+    "b3d.lead": "A different playground, away from the FM-1: motorcycles and cars in 3D right in the browser, across a wide open island.",
+    "b3d.tagline": "Bikes & cars · Open world · WebGL",
+    "b3d.badge": "Play in browser",
+    "b3d.desc": "Pick a bike or a car and roam Grande Île d'Azur: coastal town, race track, highway viaduct, mountain pass hairpins, canyon and dirt roads. Run deliveries to earn credits, tune your vehicles in the garage, or just take laps on the test track.",
+    "b3d.f1": "19 vehicles: 10 motorcycles (from 125cc single to 1200 V-twin) and 9 cars, each with its own handling.",
+    "b3d.f2": "Custom physics, surface-dependent grip and progressive crash damage.",
+    "b3d.f3": "Real-time Web Audio engine synthesis, fuel stations, garages and deliveries.",
+    "b3d.f4": "Keyboard, gamepad or mobile controls (touch and accelerometer).",
+    "b3d.play": "Play B3D",
+    "b3d.caption": "Col des Cimes",
 
 
     "footer.tagline": "Two firmwares for the M-VAVE FM-1, a simulator, and a lot of organised noise.",

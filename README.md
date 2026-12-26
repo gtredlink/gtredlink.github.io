@@ -9,6 +9,8 @@ hardware.
 - **Redoutable**: block-based live-coding firmware, 8 tracks, 64 voices.
   Work in progress, inspired by Strudel, Sonic Pi, Loopmaster and FoxDot.  
   <https://github.com/gtredlink/redoutable>
+- **B3D**: browser 3D motorcycle and car driving game (`b3d/`).  
+  <https://github.com/gtredlink/B3D> · <https://gtredlink.github.io/b3d/>
 
 The page is plain HTML, CSS and JavaScript. No build step, no dependencies, no
 tracking.
@@ -65,6 +67,7 @@ in `index.html` assume the user site. Update those if you use another URL.
 ├── downloads/                 # .fwsc builds + SHA256SUMS
 ├── sillon-demo/              # native Sillon 2.1.0 host build (GPL-3.0)
 ├── redoutable-demo/           # native Redoutable 0.4.2 host build (GPL-3.0)
+├── b3d/                       # B3D browser build
 ├── og.png                     # social preview (1200×630)
 ├── favicon.svg
 ├── .nojekyll                  # serve files as-is

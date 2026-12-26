@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>B3D</title>
+  <link rel="icon" href="data:," />
+  <script type="module" crossorigin src="./assets/index-tLrgwh3A.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Ck9pVm-W.css">
+</head>
+<body>
+  <div id="jeu"></div>
+  <canvas id="hud"></canvas>
+  <button id="btn-menu" type="button" aria-label="Ouvrir les réglages" hidden>☰</button>
+  <button id="btn-livraisons" type="button" aria-label="Missions de livraison" hidden>Colis</button>
+  <button id="btn-garage" type="button" aria-label="Ouvrir le garage" hidden>Garage</button>
+  <div id="tactile" hidden></div>
+  <div id="message" role="status"></div>
+  <pre id="mesures" hidden></pre>
+  <div id="grande-carte" role="dialog" aria-label="Grande carte interactive" hidden>
+    <div class="carte-boite">
+      <div class="carte-entete">
+        <strong id="carte-titre">Carte du monde</strong>
+        <span>Cliquez n'importe où sur la carte pour vous téléporter</span>
+        <button id="fermer-carte" type="button" aria-label="Fermer la carte">Fermer (M)</button>
+      </div>
+      <canvas id="canvas-grande-carte"></canvas>
+    </div>
+  </div>
+  <div id="garage" role="dialog" aria-label="Atelier de préparation" hidden>
+    <div class="panneau garage-boite">
+      <div class="garage-entete">
+        <div>
+          <h2 id="garage-titre" class="garage-titre">Atelier de préparation</h2>
+          <p id="garage-vehicule" class="info-discret"></p>
+        </div>
+        <div class="garage-actions">
+          <span id="garage-credits" class="badge-credits">1 500 €</span>
+          <button id="garage-reparer" type="button">Réparer (0 €)</button>
+          <button id="fermer-garage" type="button" class="principal-petit">Sortir (G)</button>
+        </div>
+      </div>
+      <div class="colonnes garage-cols">
+        <div>
+          <h3>Pièces performance</h3>
+          <div id="garage-pieces" class="garage-pieces"></div>
+          <h3>Statistiques en direct</h3>
+          <div id="garage-stats" class="garage-stats"></div>
+        </div>
+        <div>
+          <h3>Peinture carrosserie</h3>
+          <div id="garage-peinture" class="palette"></div>
+          <h3>Jantes</h3>
+          <div id="garage-jantes" class="palette"></div>
+          <h3>Bandes &amp; accents</h3>
+          <div id="garage-accent" class="palette"></div>
+          <div id="garage-aileron-bloc"></div>
+          <button id="garage-reset" type="button" class="btn-discret">Remettre d'origine (pièces conservées)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="livraisons" role="dialog" aria-label="Missions de livraison" hidden>
+    <div class="panneau livraisons-boite">
+      <div class="garage-entete">
+        <div>
+          <h2 class="garage-titre">Missions de livraison</h2>
+          <p id="liv-capacite" class="info-discret"></p>
+        </div>
+        <div class="garage-actions">
+          <span id="liv-credits" class="badge-credits">1 500 €</span>
+          <button id="liv-rafraichir" type="button">Actualiser</button>
+          <button id="fermer-livraisons" type="button" class="principal-petit">Fermer (L)</button>
+        </div>
+      </div>
+      <h3>En cours</h3>
+      <div id="liv-actives" class="liv-liste"></div>
+      <h3>Contrats disponibles</h3>
+      <div id="liv-offres" class="liv-liste liv-grille"></div>
+    </div>
+  </div>
+  <section id="menu" aria-label="Réglages">
+    <div class="panneau">
+      <header><h1>B3D</h1><p id="moto"></p></header>
+      <div class="actions-menu">
+        <button id="rouler" class="principal">Rouler</button>
+        <button id="ouvrir-livraisons-menu" type="button" class="btn-liv-menu">Livraisons (L)</button>
+        <button id="ouvrir-garage-menu" type="button" class="btn-garage-menu">Atelier &amp; Tuning</button>
+      </div>
+      <div class="colonnes">
+        <div>
+          <h2>Véhicule</h2><div id="vehicules" class="choix"></div>
+          <div id="modeles" class="grille-modeles"></div>
+          <p id="fiche-vehicule" class="fiche-vehicule"></p>
+          <h2>Monde &amp; piste</h2><div id="cartes" class="choix"></div>
+          <div id="departs" class="choix departs-liste"></div>
+          <div id="mondes-memo" class="mondes-memo"></div>
+          <p id="carte-info" class="info-discret"></p>
+          <h2>Conduite</h2><div id="niveaux" class="choix"></div><p id="niveau"></p><div id="aides"></div>
+          <h2>Carburant</h2><div id="carburant" class="choix"></div>
+          <h2>Circulation</h2><div id="circulation" class="choix"></div>
+          <h2>Image</h2><div id="styles" class="choix"></div>
+          <h2>Route</h2><div id="route" class="choix"></div>
+        </div>
+        <div>
+          <h2>Mobile &amp; accéléromètre</h2>
+          <div id="mobile-modes" class="choix"></div>
+          <div id="mobile-options"></div>
+          <details id="bloc-touches" open>
+            <summary><h2>Commandes clavier</h2></summary>
+            <div id="touches"></div>
+            <button id="origine" type="button">Touches d'origine</button>
+          </details>
+        </div>
+      </div>
+      <p id="manette"></p>
+    </div>
+  </section>
+</body>
+</html>

@@ -26,7 +26,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/BarlowSemiCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/BarlowSemiCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=20261209d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261226a">
 <script>
   try {
     var saved = localStorage.getItem('gtredlink.lang');
@@ -60,6 +60,7 @@
       <a href="#simulateur" data-i18n="nav.sim">Simulator</a>
       <a href="#comparer" data-i18n="nav.compare">Compare</a>
       <a href="#installer" data-i18n="nav.install">Install</a>
+      <a href="#b3d" data-i18n="nav.b3d">B3D</a>
     </nav>
 
     <div class="top-actions">
@@ -436,6 +437,54 @@
   </section>
 
 
+  <section class="section" id="b3d">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="b3d.eyebrow">WebGL project · Three.js · TypeScript</p>
+        <h2 data-i18n-html="b3d.title">B3D,<br><span class="grad">the road in your browser.</span></h2>
+        <p class="lead" data-i18n="b3d.lead">A different playground, away from the FM-1: motorcycles and cars in 3D right in the browser, across a wide open island.</p>
+      </div>
+
+      <article class="fw-card fw-b3d reveal">
+        <div class="fw-top">
+          <div class="fw-id">
+            <div>
+              <h3>B3D</h3>
+              <p class="fw-tagline" data-i18n="b3d.tagline">Bikes &amp; cars · Open world · WebGL</p>
+            </div>
+          </div>
+          <span class="pill pill-teal" data-i18n="b3d.badge">Play in browser</span>
+        </div>
+
+        <div class="b3d-grid">
+          <div>
+            <p class="fw-desc" data-i18n="b3d.desc">Pick a bike or a car and roam Grande Île d'Azur: coastal town, race track, highway viaduct, mountain pass hairpins, canyon and dirt roads. Run deliveries to earn credits, tune your vehicles in the garage, or just take laps on the test track.</p>
+            <ul class="fw-list">
+              <li data-i18n="b3d.f1">19 vehicles: 10 motorcycles (from 125cc single to 1200 V-twin) and 9 cars, each with its own handling.</li>
+              <li data-i18n="b3d.f2">Custom physics, surface-dependent grip and progressive crash damage.</li>
+              <li data-i18n="b3d.f3">Real-time Web Audio engine synthesis, fuel stations, garages and deliveries.</li>
+              <li data-i18n="b3d.f4">Keyboard, gamepad or mobile controls (touch and accelerometer).</li>
+            </ul>
+            <div class="fw-actions">
+              <a class="btn btn-primary btn-sm" href="b3d/">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5L5 3.5Z"/></svg>
+                <span data-i18n="b3d.play">Play B3D</span>
+              </a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/gtredlink/B3D" target="_blank" rel="noopener">
+                <span>GitHub</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </a>
+            </div>
+          </div>
+          <button class="shot b3d-shot" type="button" data-full="assets/img/b3d/preview.png" data-caption="B3D · Col des Cimes">
+            <img src="assets/img/b3d/preview.png" alt="B3D screenshot on Col des Cimes">
+            <span data-i18n="b3d.caption">Col des Cimes</span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -451,6 +500,7 @@
       <h4 data-i18n="footer.fw">Firmwares</h4>
       <a href="https://github.com/gtredlink/sillon" target="_blank" rel="noopener">Sillon <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/gtredlink/redoutable" target="_blank" rel="noopener">Redoutable <span aria-hidden="true">↗</span></a>
+      <a href="b3d/">B3D</a>
       <a href="#simulateur" data-i18n="footer.sim">Simulator</a>
       <a href="#comparer" data-i18n="footer.compare">Compare</a>
     </div>
@@ -482,7 +532,7 @@
   <p id="lightboxCaption"></p>
 </dialog>
 
-<script src="assets/js/i18n.js?v=20261209d"></script>
-<script src="assets/js/app.js?v=20261209d"></script>
+<script src="assets/js/i18n.js?v=20261226a"></script>
+<script src="assets/js/app.js?v=20261226a"></script>
 </body>
 </html>

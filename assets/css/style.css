@@ -1080,3 +1080,27 @@ h4 { font-size: 1rem; }
 @media (pointer: coarse) {
   #simStage[data-fw="sillon"] #simFrame { height: 820px; }
 }
+
+/* ---------------------------------------------------------------- B3D showcase */
+.fw-b3d::before { background: linear-gradient(90deg, var(--teal), var(--coral)); }
+.fw-b3d::after { background: rgba(53, 230, 195, 0.11); }
+.fw-b3d .fw-tagline { color: var(--teal); }
+.fw-b3d .fw-list li::before { background: var(--teal); box-shadow: 0 0 10px rgba(53, 230, 195, 0.5); }
+.pill-teal { color: var(--teal); border-color: rgba(53, 230, 195, 0.34); background: rgba(53, 230, 195, 0.08); }
+.b3d-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin-top: 8px;
+}
+.b3d-shot {
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+}
+.b3d-shot img {
+  image-rendering: auto;
+}
+@media (max-width: 860px) {
+  .b3d-grid { grid-template-columns: 1fr; gap: 20px; }
+}
