@@ -1,0 +1,11 @@
+{
+  "name": "B3D",
+  "short_name": "B3D",
+  "description": "Jeu de conduite moto et voiture en monde ouvert",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#12161f",
+  "theme_color": "#12161f",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

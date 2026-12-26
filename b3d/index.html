@@ -4,15 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>B3D</title>
-  <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-BJ4apLIN.js"></script>
+  <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#12161f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script type="module" crossorigin src="./assets/index-DF8yrzbA.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-Chhwdilt.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-mqyePHn8.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Djkb57EL.css">
 </head>
 <body>
   <div id="jeu"></div>
   <canvas id="hud"></canvas>
   <button id="btn-menu" type="button" aria-label="Ouvrir les réglages" hidden>☰</button>
+  <button id="btn-plein" type="button" aria-label="Plein écran (U)" title="Plein écran (U)" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
   <button id="btn-livraisons" type="button" aria-label="Missions de livraison" hidden>Colis</button>
   <button id="btn-garage" type="button" aria-label="Ouvrir le garage" hidden>Garage</button>
   <div id="tactile" hidden></div>
@@ -110,6 +116,7 @@
         <button id="rouler" class="principal">Rouler</button>
         <button id="ouvrir-livraisons-menu" type="button" class="btn-liv-menu">Livraisons et taxi (L)</button>
         <button id="ouvrir-garage-menu" type="button" class="btn-garage-menu">Atelier &amp; Tuning</button>
+        <button id="plein-menu" type="button">Plein écran</button>
       </div>
       <div class="colonnes">
         <div>
