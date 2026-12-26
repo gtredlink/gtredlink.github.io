@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <script type="module" crossorigin src="./assets/index-DF8yrzbA.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-Chhwdilt.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Djkb57EL.css">
+  <script type="module" crossorigin src="./assets/index-C0REMdwG.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-GBXtvhwD.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-yuVrMyVN.css">
 </head>
 <body>
   <div id="jeu"></div>
@@ -117,6 +117,7 @@
         <button id="ouvrir-livraisons-menu" type="button" class="btn-liv-menu">Livraisons et taxi (L)</button>
         <button id="ouvrir-garage-menu" type="button" class="btn-garage-menu">Atelier &amp; Tuning</button>
         <button id="plein-menu" type="button">Plein écran</button>
+        <button id="plein-paysage" type="button" hidden>Plein écran paysage</button>
       </div>
       <div class="colonnes">
         <div>
@@ -130,8 +131,13 @@
           <h2>Boîte de vitesses</h2><div id="boites" class="choix"></div>
           <div id="aides"></div>
           <h2>Carburant</h2><div id="carburant" class="choix"></div>
+          <h2>Difficulté et argent de départ</h2>
+          <div id="argent" class="choix"></div>
+          <form id="argent-form" class="argent-form"><label>Somme de départ <input id="argent-somme" type="number" inputmode="numeric" min="0" max="100000000" step="1" /></label><button type="submit">Appliquer</button></form><p id="argent-info" class="info-discret"></p>
+          <h2>Coût des accidents</h2><div id="assurances" class="choix"></div><p id="assurance-info" class="info-discret"></p>
           <h2>Circulation</h2><div id="circulation" class="choix"></div>
           <h2>Heure</h2><div id="heures" class="choix"></div>
+          <div id="bloc-cycle" hidden><p id="cycle-info" class="info-discret"></p><div id="durees-cycle" class="choix"></div></div>
           <h2>Image</h2><div id="styles" class="choix"></div>
           <h2>Route</h2><div id="route" class="choix"></div>
         </div>

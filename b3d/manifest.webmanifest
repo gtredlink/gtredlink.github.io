@@ -5,6 +5,7 @@
   "lang": "fr",
   "start_url": "./",
   "display": "fullscreen",
+  "orientation": "any",
   "background_color": "#12161f",
   "theme_color": "#12161f",
   "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
