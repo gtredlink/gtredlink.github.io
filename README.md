@@ -139,7 +139,7 @@ A manual toggle overrides that and is stored in `localStorage` under
 
 ## Credits and licences
 
-- **Sillon** and **Redoutable**: © 2026 gtredlink, **GPL-3.0-only**.
+- **Sillon**, **Redoutable** and **B3D**: © 2026 gtredlink, **GPL-3.0-only**.
   Source and licensing notes are in each repository.
 - **Sillon native demo**: Sillon © 2026 gtredlink, **GPL-3.0-only**; its
   host panel and simulator are from **Niagara Drift** by Evan Yerburgh,
