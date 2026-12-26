@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>B3D</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-TEA-Oobr.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-DdMJfhAk.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BLEMzT9j.css">
+  <script type="module" crossorigin src="./assets/index-ByXvNGwm.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-Chhwdilt.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-mqyePHn8.css">
 </head>
 <body>
   <div id="jeu"></div>
@@ -36,8 +36,8 @@
           <p id="garage-vehicule" class="info-discret"></p>
         </div>
         <div class="garage-actions">
-          <span id="garage-credits" class="badge-credits">1 500 €</span>
-          <button id="garage-reparer" type="button">Réparer (0 €)</button>
+          <span id="garage-credits" class="badge-credits">1 500 $</span>
+          <button id="garage-reparer" type="button">Réparer (0 $)</button>
           <button id="fermer-garage" type="button" class="principal-petit">Sortir (G)</button>
         </div>
       </div>
@@ -65,19 +65,42 @@
     <div class="panneau livraisons-boite">
       <div class="garage-entete">
         <div>
-          <h2 class="garage-titre">Missions de livraison</h2>
+          <h2 class="garage-titre">Livraisons et taxi</h2>
           <p id="liv-capacite" class="info-discret"></p>
         </div>
         <div class="garage-actions">
-          <span id="liv-credits" class="badge-credits">1 500 €</span>
+          <span id="liv-credits" class="badge-credits">1 500 $</span>
           <button id="liv-rafraichir" type="button">Actualiser</button>
           <button id="fermer-livraisons" type="button" class="principal-petit">Fermer (L)</button>
         </div>
       </div>
       <h3>En cours</h3>
       <div id="liv-actives" class="liv-liste"></div>
-      <h3>Contrats disponibles</h3>
+      <h3>Courses de taxi</h3>
+      <div id="liv-taxis" class="liv-liste liv-grille"></div>
+      <h3>Colis à livrer</h3>
       <div id="liv-offres" class="liv-liste liv-grille"></div>
+    </div>
+  </div>
+  <div id="showroom" role="dialog" aria-label="Choix du véhicule" hidden>
+    <div class="panneau showroom-boite">
+      <div class="garage-entete">
+        <h2 class="garage-titre">Choisir un véhicule</h2>
+        <div class="garage-actions">
+          <input id="sr-recherche" type="search" placeholder="Rechercher" aria-label="Rechercher un véhicule" autocomplete="off" />
+          <select id="sr-tri" aria-label="Trier par">
+            <option value="categorie">Par catégorie</option>
+            <option value="puissance">Puissance</option>
+            <option value="masse">Légèreté</option>
+            <option value="ratio">Rapport poids/puissance</option>
+            <option value="emport">Capacité d'emport</option>
+          </select>
+          <button id="fermer-showroom" type="button" class="principal-petit">Fermer</button>
+        </div>
+      </div>
+      <div id="sr-genres" class="choix"></div>
+      <div id="sr-categories" class="choix sr-categories"></div>
+      <div id="sr-liste" class="sr-liste"></div>
     </div>
   </div>
   <section id="menu" aria-label="Réglages">
@@ -85,28 +108,30 @@
       <header><h1>B3D</h1><p id="moto"></p></header>
       <div class="actions-menu">
         <button id="rouler" class="principal">Rouler</button>
-        <button id="ouvrir-livraisons-menu" type="button" class="btn-liv-menu">Livraisons (L)</button>
+        <button id="ouvrir-livraisons-menu" type="button" class="btn-liv-menu">Livraisons et taxi (L)</button>
         <button id="ouvrir-garage-menu" type="button" class="btn-garage-menu">Atelier &amp; Tuning</button>
       </div>
       <div class="colonnes">
         <div>
           <h2>Véhicule</h2><div id="vehicules" class="choix"></div>
-          <div id="modeles" class="grille-modeles"></div>
           <p id="fiche-vehicule" class="fiche-vehicule"></p>
           <h2>Monde &amp; piste</h2><div id="cartes" class="choix"></div>
           <div id="departs" class="choix departs-liste"></div>
           <div id="mondes-memo" class="mondes-memo"></div>
           <p id="carte-info" class="info-discret"></p>
-          <h2>Conduite</h2><div id="niveaux" class="choix"></div><p id="niveau"></p><div id="aides"></div>
+          <h2>Conduite</h2><div id="niveaux" class="choix"></div><p id="niveau"></p>
+          <h2>Boîte de vitesses</h2><div id="boites" class="choix"></div>
+          <div id="aides"></div>
           <h2>Carburant</h2><div id="carburant" class="choix"></div>
           <h2>Circulation</h2><div id="circulation" class="choix"></div>
+          <h2>Heure</h2><div id="heures" class="choix"></div>
           <h2>Image</h2><div id="styles" class="choix"></div>
           <h2>Route</h2><div id="route" class="choix"></div>
         </div>
         <div>
           <h2>Mobile &amp; accéléromètre</h2>
           <div id="mobile-modes" class="choix"></div>
-          <div id="mobile-orientations" class="choix orientation-choix"></div>
+          <div id="mobile-direction" class="choix"></div><div id="mobile-orientations" class="choix orientation-choix"></div>
           <div id="mobile-jauge-tilt" class="tilt-preview" hidden><span class="tilt-centre"></span><span id="tilt-curseur" class="tilt-curseur"></span></div>
           <div id="mobile-options"></div>
           <details id="bloc-touches" open>
