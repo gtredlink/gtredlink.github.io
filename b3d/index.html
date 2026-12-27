@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <script type="module" crossorigin src="./assets/index-B1m1Yejh.js"></script>
+  <script type="module" crossorigin src="./assets/index-BrDPtFZv.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-LRjbo4I4.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BZ9OwADM.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DowbAqzl.css">
 </head>
 <body>
   <div id="jeu"></div>
@@ -29,7 +29,9 @@
     <div class="carte-boite">
       <div class="carte-entete">
         <strong id="carte-titre">Carte du monde</strong>
-        <span>Clic : se téléporter • molette ou pincement : agrandir</span>
+        <span id="carte-aide"></span>
+        <button id="carte-clic" type="button" hidden></button>
+        <button id="carte-effacer" type="button" hidden>Effacer le repère</button>
         <button id="fermer-carte" type="button" aria-label="Fermer la carte">Fermer (M)</button>
       </div>
       <canvas id="canvas-grande-carte"></canvas>
@@ -92,11 +94,14 @@
   <div id="showroom" role="dialog" aria-label="Choix du véhicule" hidden>
     <div class="panneau showroom-boite">
       <div class="garage-entete">
-        <h2 class="garage-titre">Choisir un véhicule</h2>
+        <h2 id="sr-titre" class="garage-titre">Choisir un véhicule</h2>
         <div class="garage-actions">
           <input id="sr-recherche" type="search" placeholder="Rechercher" aria-label="Rechercher un véhicule" autocomplete="off" />
+          <select id="sr-marque" aria-label="Marque"></select>
           <select id="sr-tri" aria-label="Trier par">
             <option value="categorie">Par catégorie</option>
+            <option value="marque">Par marque</option>
+            <option value="prix">Prix</option>
             <option value="puissance">Puissance</option>
             <option value="masse">Légèreté</option>
             <option value="ratio">Rapport poids/puissance</option>
@@ -105,9 +110,20 @@
           <button id="fermer-showroom" type="button" class="principal-petit">Fermer</button>
         </div>
       </div>
+      <div id="sr-filtres" class="choix" hidden></div>
       <div id="sr-genres" class="choix"></div>
       <div id="sr-categories" class="choix sr-categories"></div>
       <div id="sr-liste" class="sr-liste"></div>
+    </div>
+  </div>
+  <div id="campagne" role="dialog" aria-label="Nouvelle partie" hidden>
+    <div class="panneau fin-boite campagne-boite">
+      <h2 class="garage-titre">Nouvelle partie</h2>
+      <p>Choisissez votre budget. Tout s'achète avec, votre premier véhicule compris ; les autres se débloquent avec l'argent gagné.</p>
+      <div id="campagne-budgets" class="campagne-budgets"></div>
+      <form id="campagne-form" class="argent-form"><label>Autre somme <input id="campagne-somme" type="number" inputmode="numeric" min="4000" max="100000000" step="1" value="50000" /></label><button type="submit">Commencer</button></form>
+      <p id="campagne-info" class="info-discret" role="status"></p>
+      <div class="choix"><button id="campagne-bac" type="button">Bac à sable : tout est débloqué</button><button id="campagne-fichier" type="button">Reprendre une sauvegarde</button><button id="campagne-annuler" type="button">Annuler</button></div>
     </div>
   </div>
   <div id="epreuve-hud" hidden aria-live="off"><strong id="ep-titre"></strong><span id="ep-valeur"></span><span id="ep-seuil"></span></div>
@@ -173,9 +189,10 @@
       </div>
       <div class="colonnes" id="onglet-partie" role="tabpanel" hidden>
         <div id="bloc-argent">
-          <h2>Difficulté et argent de départ</h2>
+          <h2>Difficulté</h2>
           <div id="argent" class="choix"></div>
-          <form id="argent-form" class="argent-form"><label>Somme de départ <input id="argent-somme" type="number" inputmode="numeric" min="0" max="100000000" step="1" /></label><button type="submit">Appliquer</button></form><p id="argent-info" class="info-discret"></p>
+          <p id="argent-info" class="info-discret"></p>
+          <div class="choix"><button id="nouvelle-partie" type="button">Nouvelle partie…</button></div>
           <h2>Coût des accidents</h2><div id="assurances" class="choix"></div><p id="assurance-info" class="info-discret"></p>
         </div>
         <div>
