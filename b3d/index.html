@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <script type="module" crossorigin src="./assets/index-cds2WpHN.js"></script>
+  <script type="module" crossorigin src="./assets/index-BaZmaCQC.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-zsBqvutM.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-E8z5Gzt7.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BZ9OwADM.css">
 </head>
 <body>
   <div id="jeu"></div>
@@ -29,7 +29,7 @@
     <div class="carte-boite">
       <div class="carte-entete">
         <strong id="carte-titre">Carte du monde</strong>
-        <span>Cliquez n'importe où sur la carte pour vous téléporter</span>
+        <span>Cliquez pour vous téléporter, molette ou pincement pour agrandir, glissez pour déplacer</span>
         <button id="fermer-carte" type="button" aria-label="Fermer la carte">Fermer (M)</button>
       </div>
       <canvas id="canvas-grande-carte"></canvas>
@@ -110,47 +110,102 @@
       <div id="sr-liste" class="sr-liste"></div>
     </div>
   </div>
-  <section id="menu" aria-label="Réglages">
+  <div id="epreuve-hud" hidden aria-live="off"><strong id="ep-titre"></strong><span id="ep-valeur"></span><span id="ep-seuil"></span></div>
+  <div id="compte" hidden aria-hidden="true"></div>
+  <div id="epreuve-fin" role="dialog" aria-label="Résultat de l'épreuve" hidden>
+    <div class="panneau fin-boite">
+      <p id="fin-nom" class="info-discret"></p>
+      <h2 id="fin-medaille" class="garage-titre"></h2>
+      <p id="fin-detail"></p>
+      <div class="actions-menu">
+        <button id="fin-rejouer" type="button" class="principal">Rejouer</button>
+        <button id="fin-suivante" type="button">Épreuve suivante</button>
+        <button id="fin-quitter" type="button">Quitter</button>
+      </div>
+    </div>
+  </div>
+  <section id="menu" aria-label="Menu">
     <div class="panneau">
       <header><h1>B3D</h1><p id="moto"></p></header>
       <div class="actions-menu">
         <button id="rouler" class="principal">Rouler</button>
+        <button id="epreuve-recommencer" type="button" hidden>Recommencer l'épreuve</button>
+        <button id="epreuve-quitter" type="button" hidden>Quitter l'épreuve</button>
         <button id="ouvrir-livraisons-menu" type="button" class="btn-liv-menu">Livraisons et taxi (L)</button>
         <button id="ouvrir-garage-menu" type="button" class="btn-garage-menu">Atelier &amp; Tuning</button>
         <button id="plein-menu" type="button">Plein écran</button>
         <button id="plein-paysage" type="button" hidden>Plein écran paysage</button>
       </div>
-      <div class="colonnes">
+      <nav id="onglets" class="onglets" role="tablist" aria-label="Rubriques du menu"></nav>
+      <div class="colonnes" id="onglet-jouer" role="tabpanel">
         <div>
+          <h2>Mode de jeu</h2><div id="modes" class="choix"></div><p id="mode-info" class="info-discret"></p>
           <h2>Véhicule</h2><div id="vehicules" class="choix"></div>
           <p id="fiche-vehicule" class="fiche-vehicule"></p>
-          <h2>Monde &amp; piste</h2><div id="cartes" class="choix"></div>
-          <div id="departs" class="choix departs-liste"></div>
-          <div id="mondes-memo" class="mondes-memo"></div>
+        </div>
+        <div>
+          <h2>Épreuves</h2><p id="epreuves-info" class="info-discret"></p>
+          <div id="epreuves" class="epreuves"></div>
+        </div>
+      </div>
+      <div class="colonnes" id="onglet-monde" role="tabpanel" hidden>
+        <div>
+          <h2>Carte</h2><div id="cartes" class="choix"></div>
           <p id="carte-info" class="info-discret"></p>
-          <h2>Conduite</h2><div id="niveaux" class="choix"></div><p id="niveau"></p>
-          <h2>Boîte de vitesses</h2><div id="boites" class="choix"></div>
-          <div id="aides"></div>
-          <h2>Carburant</h2><div id="carburant" class="choix"></div>
-          <h2>Difficulté et argent de départ</h2>
-          <div id="argent" class="choix"></div>
-          <form id="argent-form" class="argent-form"><label>Somme de départ <input id="argent-somme" type="number" inputmode="numeric" min="0" max="100000000" step="1" /></label><button type="submit">Appliquer</button></form><p id="argent-info" class="info-discret"></p>
-          <h2>Coût des accidents</h2><div id="assurances" class="choix"></div><p id="assurance-info" class="info-discret"></p>
+          <h2>Partir de</h2><div id="departs" class="choix departs-liste"></div>
+          <div id="mondes-memo" class="mondes-memo"></div>
+        </div>
+        <div>
           <h2>Circulation</h2><div id="circulation" class="choix"></div>
           <h2>Conducteurs</h2><div id="conduites" class="choix"></div><p id="conduite-info" class="info-discret"></p>
           <h2>Heure</h2><div id="heures" class="choix"></div>
           <div id="bloc-cycle" hidden><p id="cycle-info" class="info-discret"></p><div id="durees-cycle" class="choix"></div></div>
-          <h2>Image</h2><div id="styles" class="choix"></div>
-          <h2>Vue au doigt ou à la souris</h2><div id="verrou-vue" class="choix"></div>
-          <h2>Vue intérieure et casque</h2><div id="tete" class="choix"></div>
           <h2>Route</h2><div id="route" class="choix"></div>
         </div>
+      </div>
+      <div class="colonnes" id="onglet-conduite" role="tabpanel" hidden>
+        <div>
+          <h2>Niveau d'aide</h2><div id="niveaux" class="choix"></div><p id="niveau"></p>
+          <h2>Boîte de vitesses</h2><div id="boites" class="choix"></div>
+          <h2>Carburant</h2><div id="carburant" class="choix"></div>
+        </div>
+        <div><h2>Aides</h2><div id="aides"></div></div>
+      </div>
+      <div class="colonnes" id="onglet-partie" role="tabpanel" hidden>
+        <div id="bloc-argent">
+          <h2>Difficulté et argent de départ</h2>
+          <div id="argent" class="choix"></div>
+          <form id="argent-form" class="argent-form"><label>Somme de départ <input id="argent-somme" type="number" inputmode="numeric" min="0" max="100000000" step="1" /></label><button type="submit">Appliquer</button></form><p id="argent-info" class="info-discret"></p>
+          <h2>Coût des accidents</h2><div id="assurances" class="choix"></div><p id="assurance-info" class="info-discret"></p>
+        </div>
+        <div>
+          <h2>Sauvegarde</h2>
+          <p class="info-discret">La partie se garde toute seule sur cet appareil, dans ce navigateur ou cette application. Un fichier permet de la mettre à l'abri ou de la reprendre ailleurs.</p>
+          <div class="choix"><button id="sauver-fichier" type="button">Enregistrer dans un fichier</button><button id="ouvrir-fichier" type="button">Reprendre un fichier</button></div>
+          <input id="fichier-partie" type="file" accept=".json,application/json" hidden />
+          <p id="sauvegarde-info" class="info-discret" role="status"></p>
+        </div>
+      </div>
+      <div class="colonnes" id="onglet-image" role="tabpanel" hidden>
+        <div>
+          <h2>Image</h2><div id="styles" class="choix"></div>
+          <h2>Son</h2><div id="volume"></div>
+        </div>
+        <div>
+          <h2>Vue au doigt ou à la souris</h2><div id="verrou-vue" class="choix"></div>
+          <h2>Vue intérieure et casque</h2><div id="tete" class="choix"></div>
+        </div>
+      </div>
+      <div class="colonnes" id="onglet-commandes" role="tabpanel" hidden>
         <div>
           <h2>Mobile &amp; accéléromètre</h2>
           <div id="mobile-modes" class="choix"></div>
           <div id="mobile-direction" class="choix"></div><div id="mobile-orientations" class="choix orientation-choix"></div>
           <div id="mobile-jauge-tilt" class="tilt-preview" hidden><span class="tilt-centre"></span><span id="tilt-curseur" class="tilt-curseur"></span></div>
           <div id="mobile-options"></div>
+          <h2>Manette</h2><p id="manette"></p>
+        </div>
+        <div>
           <details id="bloc-touches" open>
             <summary><h2>Commandes clavier</h2></summary>
             <div id="touches"></div>
@@ -158,7 +213,6 @@
           </details>
         </div>
       </div>
-      <p id="manette"></p>
     </div>
   </section>
 </body>
