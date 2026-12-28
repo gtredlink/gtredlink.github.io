@@ -11,9 +11,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>.sr-rangee{display:contents}#sr-pays{flex:none}#sr-pays button{align-items:center;gap:6px;min-width:40px;min-height:40px;padding:.26rem .6rem;font-size:.78rem;display:inline-flex}#sr-pays .sr-drapeau{border-radius:2px;flex:none;display:flex;overflow:hidden;box-shadow:0 0 0 1px #0e121c59}#sr-liste .sr-effacer{grid-column:1/-1;justify-self:start;min-height:40px}#sr-liste .liv-vide{grid-column:1/-1}@media (width<=640px),(height<=480px){#sr-pays{scrollbar-width:thin;flex-wrap:nowrap;padding:2px 2px 4px;overflow-x:auto}#sr-pays button{white-space:nowrap;flex:none}}@media (height<=480px){.sr-rangee{flex:none;gap:12px;display:flex}#sr-genres{flex-wrap:nowrap;flex:none}#sr-pays{flex:1;min-width:0}}#menu header h1 .logo{vertical-align:bottom;width:auto;height:92px;display:inline-block}@media (width<=640px){#menu header h1 .logo{height:70px}}@media (height<=480px){#menu header h1 .logo{height:44px}body #menu header{align-items:center}}</style>
-  <script type="module" crossorigin src="./assets/index-CRtZRlen.js"></script>
+  <script type="module" crossorigin src="./assets/index-Bw4F91F7.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-BMfsea2Y.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-B-H-v3Cf.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Bkd02EE0.css">
 </head>
 <body>
   <div id="jeu"></div>
@@ -33,9 +33,15 @@
         <span id="carte-aide"></span>
         <button id="carte-clic" type="button" hidden></button>
         <button id="carte-effacer" type="button" hidden>Effacer le repère</button>
+        <button id="carte-direct" type="button"></button>
+        <button id="carte-proches" type="button" aria-expanded="false">Lieux proches</button>
         <button id="fermer-carte" type="button" aria-label="Fermer la carte">Fermer (M)</button>
       </div>
-      <canvas id="canvas-grande-carte"></canvas>
+      <div id="carte-legende" role="group" aria-label="Lieux affichés sur la carte"></div>
+      <div class="carte-zone">
+        <canvas id="canvas-grande-carte"></canvas>
+        <div id="carte-lieux" role="group" aria-label="Lieux choisis" hidden></div>
+      </div>
     </div>
   </div>
   <div id="garage" role="dialog" aria-label="Atelier de préparation" hidden>
@@ -188,9 +194,7 @@
         <div>
           <h2>Carte</h2><div id="cartes" class="choix"></div>
           <p id="carte-info" class="info-discret"></p>
-          <p class="info-discret">Carte de Cambrai : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>), IGN – BD TOPO, RGE ALTI (<a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" target="_blank" rel="noopener">Licence Ouverte 2.0</a>), données lues le 27/12/2026</p>
           <h2>Partir de</h2><div id="departs" class="choix departs-liste"></div>
-          <div id="mondes-memo" class="mondes-memo"></div>
         </div>
         <div>
           <h2>Circulation</h2><div id="circulation" class="choix"></div>

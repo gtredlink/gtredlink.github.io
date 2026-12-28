@@ -1,9 +1,0 @@
-Cartes réelles de B3D : base de données dérivée d'OpenStreetMap.
-
-© les contributeurs d'OpenStreetMap. Données distribuées sous Open Database License (ODbL) 1.0 :
-https://opendatacommons.org/licenses/odbl/1-0/  -  https://www.openstreetmap.org/copyright
-
-Bâtiments et relief : IGN, BD TOPO® et RGE ALTI®, données lues le 27 décembre 2026, Licence Ouverte 2.0 :
-https://www.etalab.gouv.fr/licence-ouverte-open-licence/
-
-Données simplifiées ; stations, garages et relais inventés. Reconstruction : outils/carteReelle.ts (voir README).
