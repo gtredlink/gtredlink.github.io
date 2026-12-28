@@ -11,9 +11,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>.sr-rangee{display:contents}#sr-pays{flex:none}#sr-pays button{align-items:center;gap:6px;min-width:40px;min-height:40px;padding:.26rem .6rem;font-size:.78rem;display:inline-flex}#sr-pays .sr-drapeau{border-radius:2px;flex:none;display:flex;overflow:hidden;box-shadow:0 0 0 1px #0e121c59}#sr-liste .sr-effacer{grid-column:1/-1;justify-self:start;min-height:40px}#sr-liste .liv-vide{grid-column:1/-1}@media (width<=640px),(height<=480px){#sr-pays{scrollbar-width:thin;flex-wrap:nowrap;padding:2px 2px 4px;overflow-x:auto}#sr-pays button{white-space:nowrap;flex:none}}@media (height<=480px){.sr-rangee{flex:none;gap:12px;display:flex}#sr-genres{flex-wrap:nowrap;flex:none}#sr-pays{flex:1;min-width:0}}#menu header h1 .logo{vertical-align:bottom;width:auto;height:92px;display:inline-block}@media (width<=640px){#menu header h1 .logo{height:70px}}@media (height<=480px){#menu header h1 .logo{height:44px}body #menu header{align-items:center}}</style>
-  <script type="module" crossorigin src="./assets/index-Bw4F91F7.js"></script>
+  <script type="module" crossorigin src="./assets/index-itcNAtsk.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-BMfsea2Y.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Bkd02EE0.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-28A4y8Op.css">
 </head>
 <body>
   <div id="jeu"></div>
@@ -71,6 +71,7 @@
           <h3>Entretien</h3>
           <p id="garage-km" class="info-discret"></p>
           <div id="garage-entretien" class="garage-entretien"></div>
+          <div id="garage-livrees-bloc" hidden><h3>Livrées complètes</h3><div id="garage-livrees" class="palette"></div></div>
           <h3>Peinture carrosserie</h3>
           <div id="garage-peinture" class="palette"></div>
           <h3>Jantes</h3>
@@ -197,8 +198,9 @@
           <h2>Partir de</h2><div id="departs" class="choix departs-liste"></div>
         </div>
         <div>
-          <h2>Circulation</h2><div id="circulation" class="choix"></div>
-          <h2>Conducteurs</h2><div id="conduites" class="choix"></div><p id="conduite-info" class="info-discret"></p>
+          <div id="bloc-circulation"><h2>Circulation</h2><div id="circulation" class="choix"></div>
+          <p class="info-discret">Dans le monde ouvert, elle varie avec l'heure : pointes vers 8 h et 17 h 30, routes presque vides la nuit.</p>
+          <h2>Conducteurs</h2><div id="conduites" class="choix"></div><p id="conduite-info" class="info-discret"></p></div>
           <h2>Heure</h2><div id="heures" class="choix"></div>
           <div id="bloc-cycle" hidden><p id="cycle-info" class="info-discret"></p><div id="durees-cycle" class="choix"></div></div>
           <h2>Route</h2><div id="route" class="choix"></div>
@@ -240,6 +242,7 @@
         <div>
           <h2>Vue au doigt ou à la souris</h2><div id="verrou-vue" class="choix"></div>
           <h2>Vue intérieure et casque</h2><div id="tete" class="choix"></div>
+          <h2>Mini-carte</h2><div id="mini-carte" class="choix"></div>
         </div>
       </div>
       <div class="colonnes" id="onglet-commandes" role="tabpanel" hidden>
