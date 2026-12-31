@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr; media-src 'self' blob: data:; connect-src 'self' https://data.geopf.fr https://overpass-api.de https://nominatim.openstreetmap.org https://s3.amazonaws.com wss://nos.lol wss://nostr.sathoarder.com wss://nostr.azzamo.net wss://relay.primal.net wss://relay.mostro.network wss://nostr.bitcoiner.social; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>B3D, Balade 3D</title>
   <link rel="icon" href="./icone.svg" type="image/svg+xml" />
@@ -11,9 +12,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>.sr-rangee{display:contents}#sr-pays{flex:none}#sr-pays button{align-items:center;gap:6px;min-width:40px;min-height:40px;padding:.26rem .6rem;font-size:.78rem;display:inline-flex}#sr-pays .sr-drapeau{border-radius:2px;flex:none;display:flex;overflow:hidden;box-shadow:0 0 0 1px #0e121c59}#sr-liste .sr-effacer{grid-column:1/-1;justify-self:start;min-height:40px}#sr-liste .liv-vide{grid-column:1/-1}@media (width<=640px),(height<=480px){#sr-pays{scrollbar-width:thin;flex-wrap:nowrap;padding:2px 2px 4px;overflow-x:auto}#sr-pays button{white-space:nowrap;flex:none}}@media (height<=480px){.sr-rangee{flex:none;gap:12px;display:flex}#sr-genres{flex-wrap:nowrap;flex:none}#sr-pays{flex:1;min-width:0}}#menu header h1 .logo{vertical-align:bottom;width:auto;height:92px;display:inline-block}@media (width<=640px){#menu header h1 .logo{height:70px}}@media (height<=480px){#menu header h1 .logo{height:44px}body #menu header{align-items:center}}#accueil{z-index:1000;background:radial-gradient(circle at 50% 38%,#26304f 0,#12161f 68%);flex-direction:column;justify-content:center;align-items:center;gap:clamp(14px,4vh,34px);transition:opacity .45s;display:flex;position:fixed;inset:0}#accueil.fini{opacity:0;pointer-events:none}#accueil>img{width:min(62vw,440px,88vh);height:auto;animation:.5s ease-out both accueil-logo}#accueil .piste{width:min(56vw,300px);height:46px;position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#0000,#000 16% 84%,#0000);mask-image:linear-gradient(90deg,#0000,#000 16% 84%,#0000)}#accueil .piste i{will-change:transform;background:repeating-linear-gradient(90deg,#ffd35c 0 26px,#0000 26px 48px);border-radius:2px;height:4px;animation:.42s linear infinite accueil-route;position:absolute;bottom:4px;left:0;right:-48px}#accueil .piste svg{will-change:transform;width:36px;height:36px;margin-left:-18px;animation:.8s linear infinite accueil-roue;position:absolute;bottom:8px;left:50%}#accueil p{color:#fff;text-align:center;max-width:80vw;margin:0;font:500 1rem/1.4 system-ui,sans-serif}#accueil .long{bottom:max(5vh, env(safe-area-inset-bottom));opacity:0;will-change:opacity;font-size:.85rem;animation:.6s 45s forwards accueil-long;position:absolute}@keyframes accueil-long{to{opacity:.85}}#accueil .devise{letter-spacing:.14em;opacity:.7;margin:-.4rem 0 0;font:600 .95rem system-ui,sans-serif}@keyframes accueil-logo{0%{opacity:0;transform:scale(.94)}}@keyframes accueil-route{to{transform:translate(-48px)}}@keyframes accueil-roue{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#accueil .piste i{animation-duration:2.4s}#accueil .piste svg{animation-duration:5s}#accueil>img{animation:none}}</style>
-  <script type="module" crossorigin src="./assets/index-CZXZ7LFO.js"></script>
+  <script type="module" crossorigin src="./assets/index-a8JzA7xX.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-n412rf2P.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Bbi0bpJI.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-hQSghgG1.css">
 </head>
 <body>
   <div id="accueil" role="status" aria-label="Chargement"><img src="./logo.svg" alt="B3D" width="594" height="338" fetchpriority="high" decoding="sync" /><p class="devise">Balade 3D</p><p class="long">Le chargement est anormalement long. Fermez complètement le navigateur, puis relancez le jeu : votre partie est gardée.</p><div class="piste" aria-hidden="true"><i></i><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14.5" stroke="#0b0e15" stroke-width="7"/><circle cx="18" cy="18" r="11" stroke="#ff8a3d" stroke-width="2"/><path d="M18 18V7.5M18 18l10 -3.2M18 18l6.2 8.5M18 18l-6.2 8.5M18 18L8 14.8" stroke="#d6dbe8" stroke-width="2.6" stroke-linecap="round"/><circle cx="18" cy="18" r="3" fill="#d6dbe8"/></svg></div></div>
@@ -37,6 +38,7 @@
         <button id="carte-effacer" type="button" hidden>Effacer le repère</button>
         <button id="carte-direct" type="button"></button>
         <button id="carte-circuit" type="button"></button>
+        <button id="carte-temps" type="button" hidden>Meilleurs temps</button>
         <button id="carte-proches" type="button" aria-expanded="false">Lieux proches</button>
         <button id="fermer-carte" type="button" aria-label="Fermer la carte">Fermer (M)</button>
       </div>
@@ -156,14 +158,14 @@
   <div id="campagne" role="dialog" aria-label="Nouvelle partie" hidden>
     <div class="panneau fin-boite campagne-boite">
       <h2 class="garage-titre">Nouvelle partie</h2>
-      <p>Choisissez votre budget. Tout s'achète avec, votre premier véhicule compris ; les autres se débloquent avec l'argent gagné.</p>
+      <p>Choisissez votre budget. Tout s'achète avec, votre premier véhicule compris ; les autres se débloquent avec l'argent gagné. Ou jouez sans compter, dans le bac à sable.</p>
       <div class="choix"><button id="campagne-avant" type="button" hidden>Revenir à la partie d'avant</button></div>
       <div id="campagne-budgets" class="campagne-budgets"></div>
       <h3>Personnalisé</h3>
       <div id="campagne-perso" class="perso"></div>
       <form id="campagne-form" class="argent-form"><label>Autre somme <input id="campagne-somme" type="number" inputmode="numeric" min="4000" max="100000000" step="1" value="50000" /></label><button type="submit">Commencer</button></form>
       <p id="campagne-info" class="info-discret" role="status"></p>
-      <div class="choix"><button id="campagne-bac" type="button">Bac à sable : tout est débloqué</button><button id="campagne-fichier" type="button">Reprendre une sauvegarde</button><button id="campagne-annuler" type="button">Annuler</button></div>
+      <div class="choix"><button id="campagne-fichier" type="button">Reprendre une sauvegarde</button><button id="campagne-annuler" type="button">Annuler</button></div>
     </div>
   </div>
   <div id="assistant" role="dialog" aria-labelledby="as-titre" hidden>
@@ -177,6 +179,7 @@
     </div>
   </div>
   <div id="retro-cadre" hidden aria-hidden="true"></div>
+  <div id="multi-hud" hidden aria-live="off"></div>
   <div id="epreuve-hud" hidden aria-live="off"><strong id="ep-titre"></strong><span id="ep-valeur"></span><span id="ep-seuil"></span></div>
   <div id="charge" hidden aria-live="off"><strong id="ch-titre"></strong><span id="ch-valeur"></span><i><b id="ch-barre"></b><em></em></i><span id="ch-suite"></span><button type="button" id="ch-abos" hidden>Abonnements</button></div>
   <div id="compte" hidden aria-hidden="true"></div>
@@ -221,6 +224,8 @@
         <div>
           <h2>Mode de jeu</h2><div id="modes" class="choix"></div><p id="mode-info" class="info-discret"></p>
           <dl id="bilan-partie" class="bilan-partie" aria-label="Partie en cours" hidden></dl>
+          <button id="ouvrir-temps" type="button">Meilleurs temps sur circuit</button>
+          <button id="ouvrir-multi" type="button"><span>Multijoueur</span> <span class="badge-beta">Bêta</span></button>
         </div>
         <div>
           <h2>Véhicule</h2><div id="vehicules" class="choix"></div>
