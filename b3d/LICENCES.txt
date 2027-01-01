@@ -155,11 +155,13 @@ SOFTWARE.
 == Données des cartes livrées ==
 
 - © les contributeurs d'OpenStreetMap (ODbL)
-  Cartes : Boucle de l'Eifel, Karting des Trois Ormes, Circuit de la Rouvraie, Circuit du Tardenois, Circuit du Vermandois, Triangle de la Vesle.
+  Cartes : Eifel et sa région, Boucle de l'Eifel, Circuit des Genévriers, Karting des Trois Ormes, Circuit de la Rouvraie, Circuit du Tardenois, Circuit du Vermandois, Triangle de la Vesle.
 - Relief : © GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0, www.lvermgeo.rlp.de [données modifiées]
-  Cartes : Boucle de l'Eifel.
+  Cartes : Eifel et sa région, Boucle de l'Eifel.
+- Relief : données et informations Copernicus financées par l'Union européenne, couches EU-DEM (tuiles Terrarium) [données modifiées]
+  Cartes : Eifel et sa région.
 - orthophotographie et relief © IGN, BD ORTHO et RGE ALTI, Licence Ouverte 2.0 [données modifiées]
-  Cartes : Karting des Trois Ormes, Circuit du Tardenois, Circuit du Vermandois.
+  Cartes : Circuit des Genévriers, Karting des Trois Ormes, Circuit du Tardenois, Circuit du Vermandois.
 - photographies aériennes anciennes et relief © IGN, BD ORTHO Historique et RGE ALTI, Licence Ouverte 2.0 [données modifiées]
   Cartes : Circuit de la Rouvraie, Triangle de la Vesle.
 
