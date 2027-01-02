@@ -18,9 +18,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>#menu header h1 .logo{vertical-align:bottom;width:auto;height:92px;display:inline-block}@media (width<=640px){#menu header h1 .logo{height:70px}}@media (height<=480px){#menu header h1 .logo{height:44px}body #menu header{align-items:center}}#accueil{z-index:1000;background:radial-gradient(circle at 50% 38%,#26304f 0,#12161f 68%);flex-direction:column;justify-content:center;align-items:center;gap:clamp(14px,4vh,34px);transition:opacity .45s;display:flex;position:fixed;inset:0}#accueil.fini{opacity:0;pointer-events:none}#accueil>img{width:min(62vw,440px,88vh);height:auto;animation:.5s ease-out both accueil-logo}#accueil .piste{width:min(56vw,300px);height:46px;position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#0000,#000 16% 84%,#0000);mask-image:linear-gradient(90deg,#0000,#000 16% 84%,#0000)}#accueil .piste i{will-change:transform;background:repeating-linear-gradient(90deg,#ffd35c 0 26px,#0000 26px 48px);border-radius:2px;height:4px;animation:.42s linear infinite accueil-route;position:absolute;bottom:4px;left:0;right:-48px}#accueil .piste svg{will-change:transform;width:36px;height:36px;margin-left:-18px;animation:.8s linear infinite accueil-roue;position:absolute;bottom:8px;left:50%}#accueil p{color:#fff;text-align:center;max-width:80vw;margin:0;font:500 1rem/1.4 system-ui,sans-serif}#accueil .long{bottom:max(5vh, env(safe-area-inset-bottom));opacity:0;will-change:opacity;font-size:.85rem;animation:.6s 45s forwards accueil-long;position:absolute}@keyframes accueil-long{to{opacity:.85}}#accueil .devise{letter-spacing:.14em;opacity:.7;margin:-.4rem 0 0;font:600 .95rem system-ui,sans-serif}@keyframes accueil-logo{0%{opacity:0;transform:scale(.94)}}@keyframes accueil-route{to{transform:translate(-48px)}}@keyframes accueil-roue{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){#accueil .piste i{animation-duration:2.4s}#accueil .piste svg{animation-duration:5s}#accueil>img{animation:none}}</style>
-  <script type="module" crossorigin src="./assets/index-D5eSZRrn.js"></script>
+  <script type="module" crossorigin src="./assets/index-CjyDMdmP.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-CS-Jy1wg.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DaaH2mNk.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Ch5XSaw3.css">
 </head>
 <body>
   <div id="accueil" role="status" aria-label="Chargement"><img src="./logo.svg" alt="B3D" width="594" height="338" fetchpriority="high" decoding="sync" /><p class="devise">Balade 3D</p><p class="long">Le chargement est anormalement long. Fermez complètement le navigateur, puis relancez le jeu : votre partie est gardée.</p><div class="piste" aria-hidden="true"><i></i><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14.5" stroke="#0b0e15" stroke-width="7"/><circle cx="18" cy="18" r="11" stroke="#ff8a3d" stroke-width="2"/><path d="M18 18V7.5M18 18l10 -3.2M18 18l6.2 8.5M18 18l-6.2 8.5M18 18L8 14.8" stroke="#d6dbe8" stroke-width="2.6" stroke-linecap="round"/><circle cx="18" cy="18" r="3" fill="#d6dbe8"/></svg></div></div>
@@ -229,14 +229,15 @@
         <button id="epreuve-quitter" type="button" hidden>Quitter l'épreuve</button>
         <button id="ouvrir-livraisons-menu" type="button" class="btn-liv-menu">Missions et épreuves (L)</button>
         <button id="ouvrir-garage-menu" type="button" class="btn-garage-menu">Atelier &amp; Tuning</button>
+        <button id="ouvrir-multi-menu" type="button" hidden>Partie à plusieurs</button>
+        <button id="ouvrir-reglages" type="button">Réglages</button>
         <button id="plein-menu" type="button">Plein écran</button>
         <button id="plein-paysage" type="button" hidden>Plein écran paysage</button>
       </div>
       <div id="menu-accueil">
         <div id="entrees-menu" class="entrees-menu"></div>
-        <div id="vehicules" class="choix"></div>
-        <dl id="bilan-court" class="bilan-partie" aria-label="Partie en cours" hidden></dl>
       </div>
+      <div id="vehicules" class="choix"></div>
       <div id="menu-exploration" hidden><p id="explo-multi" class="info-discret" hidden>Choisissez un lieu : une fois sur place, la fenêtre de partie s'ouvre pour inviter les autres.</p><div id="bloc-exploration"></div></div>
       <nav id="onglets" class="onglets" role="tablist" aria-label="Rubriques du menu"></nav>
       <div class="colonnes" id="onglet-jouer" role="tabpanel">
@@ -289,7 +290,6 @@
         <div><details class="plus"><summary>Régler chaque aide</summary><div id="bloc-aides"><h2>Aides</h2><div id="aides"></div></div></details></div>
       </div>
       <div class="colonnes" id="onglet-partie" role="tabpanel" hidden>
-        <button id="nouvelle-partie" type="button" class="principal-petit">Nouvelle partie…</button>
         <div id="bloc-argent">
           <h2>Difficulté</h2>
           <div id="argent" class="choix"></div>
