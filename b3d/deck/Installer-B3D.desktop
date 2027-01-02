@@ -1,0 +1,11 @@
+[Desktop Entry]
+# B3D, a motorcycle and car driving game. Original source: https://github.com/gtredlink/B3D
+# SPDX-FileCopyrightText: 2026-2027 gtredlink
+# SPDX-License-Identifier: GPL-3.0-only
+Type=Application
+Name=Installer B3D
+Comment=Télécharge B3D, l'ajoute à Steam et le tient à jour
+Icon=applications-games
+Terminal=true
+Categories=Game;
+Exec=bash -c "if command -v kdialog > /dev/null; then kdialog --title B3D --yesno 'Installer B3D, ou le réparer ? Le jeu va dans votre dossier personnel et dans Steam, qui se ferme quelques secondes. Aucun mot de passe.' || exit 0; fi; curl -fL --proto '=https' --retry 3 -o /tmp/B3D-installer.sh https://github.com/gtredlink/B3D/releases/latest/download/B3D-installer.sh && bash /tmp/B3D-installer.sh || echo 'Installation impossible : vérifiez la connexion, puis recommencez.'; read -r -p 'Terminé. Fermez cette fenêtre.'"
